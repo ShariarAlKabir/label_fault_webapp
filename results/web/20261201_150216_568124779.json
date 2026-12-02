@@ -1,0 +1,40 @@
+{
+  "mode": "ssim",
+  "results": [
+    {
+      "index": 1,
+      "confidence": 1.0,
+      "rule_verdict": "REJECT_GATE2",
+      "verdict": "REJECT_GATE2",
+      "debug_available": true
+    },
+    {
+      "index": 2,
+      "confidence": 1.0,
+      "rule_verdict": "PASS",
+      "verdict": "PASS",
+      "debug_available": true
+    },
+    {
+      "index": 3,
+      "confidence": 1.0,
+      "rule_verdict": "REJECT_GATE2",
+      "verdict": "REJECT_GATE2",
+      "debug_available": true
+    },
+    {
+      "index": 4,
+      "confidence": 1.0,
+      "rule_verdict": "REJECT_GATE2",
+      "verdict": "REJECT_GATE2",
+      "debug_available": true
+    },
+    {
+      "index": 5,
+      "confidence": 1.0,
+      "rule_verdict": "REJECT_GATE2",
+      "verdict": "REJECT_GATE2",
+      "debug_available": true
+    }
+  ]
+}

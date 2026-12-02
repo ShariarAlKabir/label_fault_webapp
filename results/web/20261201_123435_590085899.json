@@ -1,0 +1,61 @@
+{
+  "mode": "gvf",
+  "results": [
+    {
+      "index": 1,
+      "confidence": 1.0,
+      "rule_verdict": "REJECT_GATE1",
+      "verdict": "REJECT_MODEL",
+      "probability": 0.950959324836731,
+      "threshold": 0.2064,
+      "gate2_forced": true,
+      "missing_features": [
+        "g2_local_refine_rms_px"
+      ],
+      "used_maps": true,
+      "debug_available": true
+    },
+    {
+      "index": 2,
+      "confidence": 1.0,
+      "rule_verdict": "REJECT_GATE1",
+      "verdict": "REJECT_MODEL",
+      "probability": 0.9761752486228943,
+      "threshold": 0.2064,
+      "gate2_forced": true,
+      "missing_features": [
+        "g2_local_refine_rms_px"
+      ],
+      "used_maps": true,
+      "debug_available": true
+    },
+    {
+      "index": 3,
+      "confidence": 1.0,
+      "rule_verdict": "REJECT_GATE1",
+      "verdict": "REJECT_MODEL",
+      "probability": 0.9760951995849609,
+      "threshold": 0.2064,
+      "gate2_forced": true,
+      "missing_features": [
+        "g2_local_refine_rms_px"
+      ],
+      "used_maps": true,
+      "debug_available": true
+    },
+    {
+      "index": 4,
+      "confidence": 1.0,
+      "rule_verdict": "REJECT_GATE1",
+      "verdict": "REJECT_MODEL",
+      "probability": 0.8183872103691101,
+      "threshold": 0.2064,
+      "gate2_forced": true,
+      "missing_features": [
+        "g2_local_refine_rms_px"
+      ],
+      "used_maps": true,
+      "debug_available": true
+    }
+  ]
+}

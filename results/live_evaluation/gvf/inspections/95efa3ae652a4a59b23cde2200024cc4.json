@@ -1,0 +1,123 @@
+{
+  "inspection_id": "95efa3ae652a4a59b23cde2200024cc4",
+  "timestamp": "2026-12-01T15:33:09",
+  "version": "1",
+  "mode": "gvf",
+  "variant": "sample",
+  "recall": "default",
+  "saved_image": "/mnt/cs/BUET/label_fault_detection/label_deploy_v1/results/web/20261201_153309_528795820.jpg",
+  "results": [
+    {
+      "index": 1,
+      "confidence": 1.0,
+      "rule_verdict": "REJECT_GATE2",
+      "verdict": "PASS",
+      "probability": 0.016743279993534088,
+      "threshold": 0.2064,
+      "gate2_forced": false,
+      "missing_features": [],
+      "used_maps": true,
+      "debug_available": true
+    },
+    {
+      "index": 2,
+      "confidence": 1.0,
+      "rule_verdict": "PASS",
+      "verdict": "PASS",
+      "probability": 0.008760878816246986,
+      "threshold": 0.2064,
+      "gate2_forced": false,
+      "missing_features": [],
+      "used_maps": true,
+      "debug_available": true
+    },
+    {
+      "index": 3,
+      "confidence": 1.0,
+      "rule_verdict": "REJECT_GATE2",
+      "verdict": "REJECT_MODEL",
+      "probability": 0.958376944065094,
+      "threshold": 0.2064,
+      "gate2_forced": false,
+      "missing_features": [],
+      "used_maps": true,
+      "debug_available": true
+    },
+    {
+      "index": 4,
+      "confidence": 1.0,
+      "rule_verdict": "REJECT_GATE2",
+      "verdict": "PASS",
+      "probability": 0.01749100349843502,
+      "threshold": 0.2064,
+      "gate2_forced": false,
+      "missing_features": [],
+      "used_maps": true,
+      "debug_available": true
+    },
+    {
+      "index": 5,
+      "confidence": 1.0,
+      "rule_verdict": "REJECT_GATE2",
+      "verdict": "REJECT_MODEL",
+      "probability": 0.9714544415473938,
+      "threshold": 0.2064,
+      "gate2_forced": false,
+      "missing_features": [],
+      "used_maps": true,
+      "debug_available": true
+    },
+    {
+      "index": 6,
+      "confidence": 1.0,
+      "rule_verdict": "REJECT_GATE1",
+      "verdict": "REJECT_MODEL",
+      "probability": 0.9430733323097229,
+      "threshold": 0.2064,
+      "gate2_forced": true,
+      "missing_features": [],
+      "used_maps": true,
+      "debug_available": true
+    },
+    {
+      "index": 7,
+      "confidence": 1.0,
+      "rule_verdict": "REJECT_GATE1",
+      "verdict": "REJECT_MODEL",
+      "probability": 0.9507591724395752,
+      "threshold": 0.2064,
+      "gate2_forced": true,
+      "missing_features": [
+        "g2_local_refine_rms_px"
+      ],
+      "used_maps": true,
+      "debug_available": true
+    },
+    {
+      "index": 8,
+      "confidence": 1.0,
+      "rule_verdict": "REJECT_GATE2",
+      "verdict": "REJECT_MODEL",
+      "probability": 0.969122588634491,
+      "threshold": 0.2064,
+      "gate2_forced": false,
+      "missing_features": [
+        "g2_local_refine_rms_px"
+      ],
+      "used_maps": true,
+      "debug_available": true
+    },
+    {
+      "index": 9,
+      "confidence": 1.0,
+      "rule_verdict": "REJECT_GATE2",
+      "verdict": "REJECT_MODEL",
+      "probability": 0.942414402961731,
+      "threshold": 0.2064,
+      "gate2_forced": false,
+      "missing_features": [],
+      "used_maps": true,
+      "debug_available": true
+    }
+  ]
+}

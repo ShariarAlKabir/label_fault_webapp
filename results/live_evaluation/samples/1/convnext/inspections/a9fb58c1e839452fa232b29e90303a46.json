@@ -1,0 +1,64 @@
+{
+  "inspection_id": "a9fb58c1e839452fa232b29e90303a46",
+  "timestamp": "2026-12-01T17:01:32",
+  "version": "1",
+  "sample_id": "1",
+  "mode": "convnext",
+  "variant": null,
+  "recall": null,
+  "saved_image": "/mnt/cs/BUET/label_fault_detection/label_deploy_v1/results/web/20261201_170132_a9fb58c1.jpg",
+  "results": [
+    {
+      "index": 1,
+      "confidence": 1.0,
+      "box": [
+        1022.881591796875,
+        2724.53857421875,
+        2373.397216796875,
+        2995.8212890625
+      ],
+      "verdict": "REJECT_GATE2",
+      "probability": 0.8036616203137062,
+      "threshold": 0.5
+    },
+    {
+      "index": 2,
+      "confidence": 1.0,
+      "box": [
+        1078.1239013671875,
+        1968.7181396484375,
+        1356.8983154296875,
+        2625.889404296875
+      ],
+      "verdict": "PASS",
+      "probability": 0.32191531437010656,
+      "threshold": 0.5
+    },
+    {
+      "index": 3,
+      "confidence": 1.0,
+      "box": [
+        2043.4488525390625,
+        1956.977783203125,
+        2271.00439453125,
+        2598.684326171875
+      ],
+      "verdict": "PASS",
+      "probability": 0.40838729618837416,
+      "threshold": 0.5
+    },
+    {
+      "index": 4,
+      "confidence": 1.0,
+      "box": [
+        1549.2957763671875,
+        1950.98046875,
+        1794.5074462890625,
+        2593.0830078125
+      ],
+      "verdict": "PASS",
+      "probability": 0.27201828356538965,
+      "threshold": 0.5
+    }
+  ]
+}

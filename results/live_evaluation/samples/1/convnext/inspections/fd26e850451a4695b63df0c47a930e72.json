@@ -1,0 +1,25 @@
+{
+  "inspection_id": "fd26e850451a4695b63df0c47a930e72",
+  "timestamp": "2026-12-01T17:00:26",
+  "version": "1",
+  "sample_id": "1",
+  "mode": "convnext",
+  "variant": null,
+  "recall": null,
+  "saved_image": "/mnt/cs/BUET/label_fault_detection/label_deploy_v1/results/web/20261201_170026_fd26e850.jpg",
+  "results": [
+    {
+      "index": 1,
+      "confidence": 1.0,
+      "box": [
+        757.4105834960938,
+        1928.3048095703125,
+        1177.02392578125,
+        3157.46484375
+      ],
+      "verdict": "PASS",
+      "probability": 0.33833663112391626,
+      "threshold": 0.5
+    }
+  ]
+}

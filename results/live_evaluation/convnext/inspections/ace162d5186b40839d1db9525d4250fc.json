@@ -1,0 +1,40 @@
+{
+  "inspection_id": "ace162d5186b40839d1db9525d4250fc",
+  "timestamp": "2026-12-01T15:54:41",
+  "version": "1",
+  "sample_id": "1",
+  "mode": "convnext",
+  "variant": null,
+  "recall": null,
+  "saved_image": "/mnt/cs/BUET/label_fault_detection/label_deploy_v1/results/web/20261201_155440_ace162d5.jpg",
+  "results": [
+    {
+      "index": 1,
+      "confidence": 1.0,
+      "box": [
+        984.8056640625,
+        1411.655029296875,
+        1816.756591796875,
+        3270.837158203125
+      ],
+      "verdict": "PASS",
+      "probability": 0.005215994615714431,
+      "threshold": 0.5,
+      "ground_truth": "golden"
+    },
+    {
+      "index": 2,
+      "confidence": 1.0,
+      "box": [
+        2067.63427734375,
+        1382.0703125,
+        2948.5498046875,
+        3288.534912109375
+      ],
+      "verdict": "PASS",
+      "probability": 0.0028789653180489065,
+      "threshold": 0.5,
+      "ground_truth": "golden"
+    }
+  ]
+}

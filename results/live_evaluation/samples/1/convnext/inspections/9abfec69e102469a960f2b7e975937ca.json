@@ -1,0 +1,54 @@
+{
+  "inspection_id": "9abfec69e102469a960f2b7e975937ca",
+  "timestamp": "2026-12-02T11:45:07",
+  "version": "1",
+  "sample_id": "1",
+  "mode": "convnext",
+  "variant": null,
+  "recall": null,
+  "saved_image": "/mnt/cs/BUET/label_fault_detection/label_deploy_v1/results/web/20261202_114507_9abfec69.jpg",
+  "results": [
+    {
+      "index": 1,
+      "confidence": 1.0,
+      "box": [
+        836.292236328125,
+        2495.90869140625,
+        2261.467529296875,
+        2993.9609375
+      ],
+      "verdict": "PASS",
+      "probability": 0.016727322700592604,
+      "threshold": 0.5,
+      "ground_truth": "golden"
+    },
+    {
+      "index": 2,
+      "confidence": 1.0,
+      "box": [
+        837.8841552734375,
+        1774.56201171875,
+        2264.010009765625,
+        2264.471923828125
+      ],
+      "verdict": "PASS",
+      "probability": 0.01712260964109432,
+      "threshold": 0.5,
+      "ground_truth": "golden"
+    },
+    {
+      "index": 3,
+      "confidence": 1.0,
+      "box": [
+        790.8701782226562,
+        1028.71826171875,
+        2222.30322265625,
+        1530.07470703125
+      ],
+      "verdict": "PASS",
+      "probability": 0.014925554163817866,
+      "threshold": 0.5,
+      "ground_truth": "golden"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "mode": "gvf",
+  "results": [
+    {
+      "index": 1,
+      "confidence": 1.0,
+      "rule_verdict": "REJECT_GATE2",
+      "verdict": "PASS",
+      "probability": 0.013108039274811745,
+      "threshold": 0.2064,
+      "gate2_forced": false,
+      "missing_features": [],
+      "used_maps": true,
+      "debug_available": true
+    },
+    {
+      "index": 2,
+      "confidence": 1.0,
+      "rule_verdict": "PASS",
+      "verdict": "PASS",
+      "probability": 0.007952441461384296,
+      "threshold": 0.2064,
+      "gate2_forced": false,
+      "missing_features": [],
+      "used_maps": true,
+      "debug_available": true
+    },
+    {
+      "index": 3,
+      "confidence": 1.0,
+      "rule_verdict": "REJECT_GATE2",
+      "verdict": "PASS",
+      "probability": 0.015130621381103992,
+      "threshold": 0.2064,
+      "gate2_forced": false,
+      "missing_features": [],
+      "used_maps": true,
+      "debug_available": true
+    },
+    {
+      "index": 4,
+      "confidence": 1.0,
+      "rule_verdict": "REJECT_GATE2",
+      "verdict": "PASS",
+      "probability": 0.035907138139009476,
+      "threshold": 0.2064,
+      "gate2_forced": false,
+      "missing_features": [],
+      "used_maps": true,
+      "debug_available": true
+    },
+    {
+      "index": 5,
+      "confidence": 1.0,
+      "rule_verdict": "REJECT_GATE2",
+      "verdict": "PASS",
+      "probability": 0.012025982141494751,
+      "threshold": 0.2064,
+      "gate2_forced": false,
+      "missing_features": [],
+      "used_maps": true,
+      "debug_available": true
+    }
+  ]
+}

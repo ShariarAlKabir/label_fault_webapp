@@ -1,0 +1,16 @@
+{
+  "mode": "gvf",
+  "results": [
+    {
+      "index": 1,
+      "confidence": 1.0,
+      "rule_verdict": "PASS",
+      "verdict": "PASS",
+      "probability": 0.007455941755324602,
+      "threshold": 0.2064,
+      "gate2_forced": false,
+      "missing_features": [],
+      "used_maps": true
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "_comment": "Which GVF model variants exist and how to run them. 'active' picks the default; the app may override it at runtime. Each variant's onnx and meta are a MATCHED PAIR - never mix them.",
+  "active": "sample",
+  "variants": {
+    "capture": {
+      "onnx": "gvf_labelmil_rule3.capture.onnx",
+      "meta": "model_meta.capture.json",
+      "split_by": "capture",
+      "bal_acc": 0.9849,
+      "auroc": 0.9916,
+      "default_threshold": 0.5851,
+      "thresholds_by_target_recall": {
+        "0.9": 0.9149,
+        "0.95": 0.8753,
+        "0.98": 0.7015,
+        "0.99": 0.5851,
+        "1.0": 0.0089
+      },
+      "use_when": "the label design was in training (known designs)"
+    },
+    "sample": {
+      "onnx": "gvf_labelmil_rule3.sample.onnx",
+      "meta": "model_meta.sample.json",
+      "split_by": "sample",
+      "bal_acc": 0.8743,
+      "auroc": 0.8942,
+      "default_threshold": 0.2064,
+      "thresholds_by_target_recall": {
+        "0.9": 0.5247,
+        "0.95": 0.39,
+        "0.98": 0.2775,
+        "0.99": 0.2064,
+        "1.0": 0.0341
+      },
+      "use_when": "the label design is new/unseen in production"
+    }
+  }
+}

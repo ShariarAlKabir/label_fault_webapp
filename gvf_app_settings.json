@@ -1,0 +1,9 @@
+{
+  "_comment": "app_gvf.py's own choices. Pipeline tunables live in settings.json and are shared with app22_onnx.py.",
+  "saved_at": "2026-12-01T12:32:55",
+  "settings": {
+    "COMPARE_MODE": "gvf",
+    "GVF_VARIANT": "sample",
+    "GVF_RECALL": "default"
+  }
+}

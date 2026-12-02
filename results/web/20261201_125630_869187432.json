@@ -1,0 +1,29 @@
+{
+  "mode": "gvf",
+  "results": [
+    {
+      "index": 1,
+      "confidence": 1.0,
+      "rule_verdict": "REJECT_GATE2",
+      "verdict": "PASS",
+      "probability": 0.06923949718475342,
+      "threshold": 0.2064,
+      "gate2_forced": false,
+      "missing_features": [],
+      "used_maps": true,
+      "debug_available": true
+    },
+    {
+      "index": 2,
+      "confidence": 1.0,
+      "rule_verdict": "PASS",
+      "verdict": "PASS",
+      "probability": 0.03153814747929573,
+      "threshold": 0.2064,
+      "gate2_forced": false,
+      "missing_features": [],
+      "used_maps": true,
+      "debug_available": true
+    }
+  ]
+}

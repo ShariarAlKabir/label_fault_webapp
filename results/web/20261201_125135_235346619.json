@@ -1,0 +1,53 @@
+{
+  "mode": "gvf",
+  "results": [
+    {
+      "index": 1,
+      "confidence": 1.0,
+      "rule_verdict": "PASS",
+      "verdict": "REJECT_MODEL",
+      "probability": 0.5879084467887878,
+      "threshold": 0.2064,
+      "gate2_forced": false,
+      "missing_features": [],
+      "used_maps": true,
+      "debug_available": true
+    },
+    {
+      "index": 2,
+      "confidence": 1.0,
+      "rule_verdict": "PASS",
+      "verdict": "PASS",
+      "probability": 0.019974900409579277,
+      "threshold": 0.2064,
+      "gate2_forced": false,
+      "missing_features": [],
+      "used_maps": true,
+      "debug_available": true
+    },
+    {
+      "index": 3,
+      "confidence": 1.0,
+      "rule_verdict": "PASS",
+      "verdict": "REJECT_MODEL",
+      "probability": 0.9288439750671387,
+      "threshold": 0.2064,
+      "gate2_forced": false,
+      "missing_features": [],
+      "used_maps": true,
+      "debug_available": true
+    },
+    {
+      "index": 4,
+      "confidence": 1.0,
+      "rule_verdict": "REJECT_GATE2",
+      "verdict": "PASS",
+      "probability": 0.033439718186855316,
+      "threshold": 0.2064,
+      "gate2_forced": false,
+      "missing_features": [],
+      "used_maps": true,
+      "debug_available": true
+    }
+  ]
+}

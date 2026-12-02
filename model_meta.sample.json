@@ -1,0 +1,154 @@
+{
+ "classes": [
+  "golden",
+  "faulty"
+ ],
+ "normal_class": "golden",
+ "model": "labelmil",
+ "cfg": {
+  "backbone": "convnext_tiny.fb_in22k_ft_in1k",
+  "head": "mil",
+  "input_h": 256,
+  "input_w": 640,
+  "epochs": 30,
+  "batch_size": 16,
+  "lr_backbone": 0.0001,
+  "lr_head": 0.001,
+  "weight_decay": 0.05,
+  "warmup_epochs": 2,
+  "label_smoothing": 0.05,
+  "grad_clip": 1.0,
+  "amp": true,
+  "patience": 8,
+  "class_weight_power": 0.5,
+  "sampler_power": 0.5,
+  "topk": 6,
+  "fuse_dim": 256,
+  "drop": 0.2,
+  "drop_path": 0.1,
+  "patch_loss_weight": 0.3,
+  "num_workers": 4,
+  "select_metric": "bal_acc"
+ },
+ "input_mode": "rule3",
+ "channels": [
+  "aligned_image",
+  "reference_golden",
+  "ssim_anomaly"
+ ],
+ "input_size": [
+  256,
+  640
+ ],
+ "mean": [
+  0.48500001430511475,
+  0.4560000002384186,
+  0.4059999883174896
+ ],
+ "std": [
+  0.2290000021457672,
+  0.2240000069141388,
+  0.22499999403953552
+ ],
+ "pad_value": 0.0,
+ "preprocess": "gray uint8 per channel -> landscape (rot90 if portrait) -> aspect-preserving resize, centred pad -> (x/255-mean)/std per channel, padding = 0 after norm",
+ "tabular": {
+  "features": [
+   "g2_ssim_score",
+   "g2_severity_frac",
+   "g2_diff_severity_frac",
+   "g2_peak_intensity",
+   "g2_hotspot_area_frac",
+   "g2_max_hotspot_area_frac",
+   "g2_missing_content_area_frac",
+   "g2_n_hotspots",
+   "g2_sharpness_ratio",
+   "g2_num_good_matches",
+   "g2_local_refine_rms_px",
+   "gate1_passed",
+   "g2_registered",
+   "rule_reject",
+   "pairnet_p_faulty"
+  ],
+  "log_features": [
+   "g2_local_refine_rms_px",
+   "g2_n_hotspots",
+   "g2_num_good_matches"
+  ],
+  "mean": [
+   0.8591364622116089,
+   0.05811096355319023,
+   0.017282241955399513,
+   1.3024977445602417,
+   0.21755850315093994,
+   0.16524527966976166,
+   0.08439061045646667,
+   1.9941829442977905,
+   0.5918118953704834,
+   4.5547099113464355,
+   0.7712889313697815,
+   0.9591503143310547,
+   0.9678474068641663,
+   0.898692786693573,
+   0.4429387152194977
+  ],
+  "std": [
+   0.09303171187639236,
+   0.08135907351970673,
+   0.027233539149165154,
+   0.428501158952713,
+   0.23298433423042297,
+   0.2356225997209549,
+   0.15329231321811676,
+   0.7086283564567566,
+   0.3803800344467163,
+   1.1693518161773682,
+   0.35501348972320557,
+   0.1979428380727768,
+   0.17640620470046997,
+   0.301736056804657,
+   0.38208743929862976
+  ]
+ },
+ "cv_metrics": {
+  "acc": 0.8872305140961857,
+  "bal_acc": 0.8743246595143536,
+  "macro_f1": 0.8699753364808681,
+  "fault_bal_acc": 0.8743246595143536,
+  "fault_auroc": 0.8942049727868076
+ },
+ "split_by": "sample",
+ "operating_points": [
+  {
+   "target_faulty_recall": 0.9,
+   "threshold": 0.5247,
+   "faulty_recall": 0.9005,
+   "golden_pass": 0.8437
+  },
+  {
+   "target_faulty_recall": 0.95,
+   "threshold": 0.39,
+   "faulty_recall": 0.9502,
+   "golden_pass": 0.8028
+  },
+  {
+   "target_faulty_recall": 0.98,
+   "threshold": 0.2775,
+   "faulty_recall": 0.9807,
+   "golden_pass": 0.7549
+  },
+  {
+   "target_faulty_recall": 0.99,
+   "threshold": 0.2064,
+   "faulty_recall": 0.9904,
+   "golden_pass": 0.7016
+  },
+  {
+   "target_faulty_recall": 1.0,
+   "threshold": 0.0341,
+   "faulty_recall": 1.0,
+   "golden_pass": 0.3766
+  }
+ ],
+ "source": "/kaggle/working/gvf_run/final"
+}
