@@ -4,16 +4,16 @@
   "counts": {
     "true_positive": 0,
     "false_positive": 0,
-    "true_negative": 11,
-    "false_negative": 0
+    "true_negative": 40,
+    "false_negative": 1
   },
-  "labeled": 11,
+  "labeled": 41,
   "pending": 20,
   "precision": null,
-  "recall": null,
-  "accuracy": 1.0,
-  "f1": null,
+  "recall": 0.0,
+  "accuracy": 0.975609756097561,
+  "f1": 0.0,
   "specificity": 1.0,
   "false_reject_rate": 0.0,
-  "false_accept_rate": null
+  "false_accept_rate": 1.0
 }

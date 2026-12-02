@@ -4,10 +4,10 @@
   "counts": {
     "true_positive": 0,
     "false_positive": 0,
-    "true_negative": 6,
+    "true_negative": 14,
     "false_negative": 0
   },
-  "labeled": 6,
+  "labeled": 14,
   "pending": 11,
   "precision": null,
   "recall": null,

@@ -191,29 +191,10 @@ def evaluation_metrics(mode, sample_id=None):
     if mode not in MODES:
         raise ValueError('Invalid comparison mode.')
     folder = EVAL_ROOT / mode if sample_id is None else EVAL_ROOT / 'samples' / sample_id / mode
-    counts = {'true_positive': 0, 'false_positive': 0, 'true_negative': 0, 'false_negative': 0}
-    pending = 0
-    for path in (folder / 'inspections').glob('*.json'):
-        record = json.loads(path.read_text(encoding='utf-8'))
-        for item in record['results']:
-            truth = item.get('ground_truth')
-            if item.get('verdict') not in ('PASS', 'REJECT'):
-                continue
-            if truth is None:
-                pending += 1
-                continue
-            predicted_faulty = item['verdict'] != 'PASS'
-            key = ('true_positive' if predicted_faulty else 'false_negative') if truth == 'faulty' else ('false_positive' if predicted_faulty else 'true_negative')
-            counts[key] += 1
-    tp, fp, tn, fn = (counts[k] for k in ('true_positive', 'false_positive', 'true_negative', 'false_negative'))
-    def ratio(a, b):
-        return a / b if b else None
-    precision, recall = ratio(tp, tp + fp), ratio(tp, tp + fn)
-    metrics = {'mode': mode, 'positive_class': 'faulty', 'counts': counts, 'labeled': tp + fp + tn + fn,
-               'pending': pending, 'precision': precision, 'recall': recall,
-               'accuracy': ratio(tp + tn, tp + fp + tn + fn), 'f1': ratio(2 * tp, 2 * tp + fp + fn),
-               'specificity': ratio(tn, tn + fp), 'false_reject_rate': ratio(fp, tn + fp),
-               'false_accept_rate': ratio(fn, tp + fn)}
+    records = [json.loads(path.read_text(encoding='utf-8')) for path in (folder / 'inspections').glob('*.json')]
+    values = metrics_from_records(records)
+    counts = {key: values.pop(key) for key in ('true_positive', 'false_positive', 'true_negative', 'false_negative')}
+    metrics = {'mode': mode, 'positive_class': 'faulty', 'counts': counts, **values}
     write_json(folder / 'metrics.json', metrics)
     return metrics
 
@@ -224,12 +205,13 @@ def metrics_from_records(records):
     for record in records:
         for item in record['results']:
             verdict, truth = item.get('verdict'), item.get('ground_truth')
-            if verdict not in ('PASS', 'REJECT'):
+            if verdict not in ('PASS', 'REJECT', 'REJECT_GATE1', 'REJECT_GATE2', 'REJECT_MODEL'):
                 errors += 1
             elif truth not in ('golden', 'faulty'):
                 pending += 1
             else:
-                key = ('true_positive' if verdict == 'REJECT' else 'false_negative') if truth == 'faulty' else ('false_positive' if verdict == 'REJECT' else 'true_negative')
+                predicted_faulty = verdict != 'PASS'
+                key = ('true_positive' if predicted_faulty else 'false_negative') if truth == 'faulty' else ('false_positive' if predicted_faulty else 'true_negative')
                 counts[key] += 1
     tp, fp, tn, fn = (counts[k] for k in ('true_positive', 'false_positive', 'true_negative', 'false_negative'))
     def div(a, b):
@@ -540,5 +522,7 @@ if __name__ == '__main__':
     parser.add_argument('--host', default='0.0.0.0')
     parser.add_argument('--port', type=int, default=8000)
     args = parser.parse_args()
+    for mode in MODES:
+        update_csv_reports(mode)
     print(f'Open http://localhost:{args.port} on this PC or http://<PC-LAN-IP>:{args.port} on your phone', flush=True)
     ThreadingHTTPServer((args.host, args.port), Handler).serve_forever()

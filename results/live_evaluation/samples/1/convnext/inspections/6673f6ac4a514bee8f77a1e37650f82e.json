@@ -1,0 +1,180 @@
+{
+  "inspection_id": "6673f6ac4a514bee8f77a1e37650f82e",
+  "timestamp": "2026-12-02T12:30:41",
+  "version": "1",
+  "sample_id": "1",
+  "mode": "convnext",
+  "variant": null,
+  "recall": null,
+  "saved_image": "/mnt/cs/BUET/label_fault_detection/label_fault_webapp/results/web/20261202_123041_6673f6ac.jpg",
+  "results": [
+    {
+      "index": 1,
+      "confidence": 1.0,
+      "box": [
+        2134.40185546875,
+        3098.23974609375,
+        2824.9052734375,
+        3867.88232421875
+      ],
+      "verdict": "PASS",
+      "probability": 0.0020376880991474487,
+      "threshold": 0.5,
+      "ground_truth": "golden"
+    },
+    {
+      "index": 2,
+      "confidence": 1.0,
+      "box": [
+        189.91915893554688,
+        3049.55517578125,
+        858.697998046875,
+        3814.77294921875
+      ],
+      "verdict": "PASS",
+      "probability": 0.002171785295761856,
+      "threshold": 0.5,
+      "ground_truth": "golden"
+    },
+    {
+      "index": 3,
+      "confidence": 1.0,
+      "box": [
+        1132.2767333984375,
+        2996.9306640625,
+        1818.6080322265625,
+        3777.16552734375
+      ],
+      "verdict": "PASS",
+      "probability": 0.0017082958938509343,
+      "threshold": 0.5,
+      "ground_truth": "golden"
+    },
+    {
+      "index": 4,
+      "confidence": 1.0,
+      "box": [
+        2111.111083984375,
+        2146.66650390625,
+        2764.444091796875,
+        2902.22216796875
+      ],
+      "verdict": "PASS",
+      "probability": 0.00191038323553401,
+      "threshold": 0.5,
+      "ground_truth": "golden"
+    },
+    {
+      "index": 5,
+      "confidence": 1.0,
+      "box": [
+        1148.8958740234375,
+        2098.90673828125,
+        1802.0570068359375,
+        2849.271484375
+      ],
+      "verdict": "PASS",
+      "probability": 0.2742462376192426,
+      "threshold": 0.5,
+      "ground_truth": "golden"
+    },
+    {
+      "index": 6,
+      "confidence": 1.0,
+      "box": [
+        168.6921844482422,
+        2054.07958984375,
+        863.2417602539062,
+        2839.9677734375
+      ],
+      "verdict": "PASS",
+      "probability": 0.002850013901944649,
+      "threshold": 0.5,
+      "ground_truth": "golden"
+    },
+    {
+      "index": 7,
+      "confidence": 1.0,
+      "box": [
+        1141.474365234375,
+        1172.9625244140625,
+        1796.056884765625,
+        1929.5721435546875
+      ],
+      "verdict": "REJECT_GATE2",
+      "probability": 0.6794544143281331,
+      "threshold": 0.5,
+      "ground_truth": "golden"
+    },
+    {
+      "index": 8,
+      "confidence": 1.0,
+      "box": [
+        2065.6748046875,
+        1121.714599609375,
+        2781.443359375,
+        1918.08349609375
+      ],
+      "verdict": "PASS",
+      "probability": 0.002320500521362412,
+      "threshold": 0.5,
+      "ground_truth": "golden"
+    },
+    {
+      "index": 9,
+      "confidence": 1.0,
+      "box": [
+        193.18212890625,
+        1121.438720703125,
+        892.4993896484375,
+        1900.233642578125
+      ],
+      "verdict": "PASS",
+      "probability": 0.0018524103790195415,
+      "threshold": 0.5,
+      "ground_truth": "golden"
+    },
+    {
+      "index": 10,
+      "confidence": 1.0,
+      "box": [
+        2129.875,
+        207.22637939453125,
+        2815.9921875,
+        998.3734741210938
+      ],
+      "verdict": "PASS",
+      "probability": 0.005183687395063199,
+      "threshold": 0.5,
+      "ground_truth": "golden"
+    },
+    {
+      "index": 11,
+      "confidence": 1.0,
+      "box": [
+        1117.536376953125,
+        202.46359252929688,
+        1814.4697265625,
+        998.7431640625
+      ],
+      "verdict": "PASS",
+      "probability": 0.0022120230521503366,
+      "threshold": 0.5,
+      "ground_truth": "golden"
+    },
+    {
+      "index": 12,
+      "confidence": 1.0,
+      "box": [
+        248.88888549804688,
+        204.4444580078125,
+        906.6666259765625,
+        968.888916015625
+      ],
+      "verdict": "REJECT_GATE2",
+      "probability": 0.857358701817343,
+      "threshold": 0.5,
+      "ground_truth": "golden"
+    }
+  ]
+}

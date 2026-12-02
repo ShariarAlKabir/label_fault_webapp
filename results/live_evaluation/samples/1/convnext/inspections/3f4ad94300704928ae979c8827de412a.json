@@ -1,0 +1,96 @@
+{
+  "inspection_id": "3f4ad94300704928ae979c8827de412a",
+  "timestamp": "2026-12-02T12:51:55",
+  "version": "1",
+  "sample_id": "1",
+  "mode": "convnext",
+  "variant": null,
+  "recall": null,
+  "saved_image": "/mnt/cs/BUET/label_fault_detection/label_fault_webapp/results/web/20261202_125155_3f4ad943.jpg",
+  "results": [
+    {
+      "index": 1,
+      "confidence": 1.0,
+      "box": [
+        1137.77783203125,
+        2155.5556640625,
+        1817.77783203125,
+        3835.5556640625
+      ],
+      "verdict": "PASS",
+      "probability": 0.003058940606989859,
+      "threshold": 0.5,
+      "ground_truth": "golden"
+    },
+    {
+      "index": 2,
+      "confidence": 1.0,
+      "box": [
+        2062.14794921875,
+        2141.548583984375,
+        2801.12646484375,
+        3854.552001953125
+      ],
+      "verdict": "PASS",
+      "probability": 0.002623104601811171,
+      "threshold": 0.5,
+      "ground_truth": "golden"
+    },
+    {
+      "index": 3,
+      "confidence": 1.0,
+      "box": [
+        173.33346557617188,
+        2071.111328125,
+        871.111083984375,
+        3884.4443359375
+      ],
+      "verdict": "PASS",
+      "probability": 0.002883879543798782,
+      "threshold": 0.5,
+      "ground_truth": "golden"
+    },
+    {
+      "index": 4,
+      "confidence": 1.0,
+      "box": [
+        148.6915283203125,
+        172.09762573242188,
+        888.9755859375,
+        1775.475341796875
+      ],
+      "verdict": "PASS",
+      "probability": 0.0025088213586406767,
+      "threshold": 0.5,
+      "ground_truth": "golden"
+    },
+    {
+      "index": 5,
+      "confidence": 1.0,
+      "box": [
+        1055.3873291015625,
+        128.28326416015625,
+        1758.5394287109375,
+        1844.9580078125
+      ],
+      "verdict": "PASS",
+      "probability": 0.002683185870935292,
+      "threshold": 0.5,
+      "ground_truth": "golden"
+    },
+    {
+      "index": 6,
+      "confidence": 1.0,
+      "box": [
+        2084.23388671875,
+        97.08807373046875,
+        2792.1904296875,
+        1757.875244140625
+      ],
+      "verdict": "PASS",
+      "probability": 0.0023408940500182635,
+      "threshold": 0.5,
+      "ground_truth": "golden"
+    }
+  ]
+}

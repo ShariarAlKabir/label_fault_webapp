@@ -1,0 +1,96 @@
+{
+  "inspection_id": "36b158ddf110468b9f37d934e67f6b37",
+  "timestamp": "2026-12-02T13:49:27",
+  "version": "1",
+  "sample_id": "1",
+  "mode": "convnext",
+  "variant": null,
+  "recall": null,
+  "saved_image": "/mnt/cs/BUET/label_fault_detection/label_fault_webapp/results/web/20261202_134927_36b158dd.jpg",
+  "results": [
+    {
+      "index": 1,
+      "confidence": 1.0,
+      "box": [
+        151.11117553710938,
+        2195.5556640625,
+        822.22216796875,
+        3773.3330078125
+      ],
+      "verdict": "REJECT_GATE2",
+      "probability": 0.9996436859035467,
+      "threshold": 0.5,
+      "ground_truth": "faulty"
+    },
+    {
+      "index": 2,
+      "confidence": 1.0,
+      "box": [
+        1057.804931640625,
+        2155.1328125,
+        1764.8681640625,
+        3655.052734375
+      ],
+      "verdict": "REJECT_GATE2",
+      "probability": 0.9949235454807681,
+      "threshold": 0.5,
+      "ground_truth": "faulty"
+    },
+    {
+      "index": 3,
+      "confidence": 1.0,
+      "box": [
+        1986.9635009765625,
+        2119.94189453125,
+        2686.82275390625,
+        3724.9306640625
+      ],
+      "verdict": "REJECT_GATE2",
+      "probability": 0.9996695909655577,
+      "threshold": 0.5,
+      "ground_truth": "faulty"
+    },
+    {
+      "index": 4,
+      "confidence": 1.0,
+      "box": [
+        1123.791748046875,
+        216.648681640625,
+        1823.08984375,
+        1891.5810546875
+      ],
+      "verdict": "REJECT_GATE2",
+      "probability": 0.9742237532691491,
+      "threshold": 0.5,
+      "ground_truth": "faulty"
+    },
+    {
+      "index": 5,
+      "confidence": 1.0,
+      "box": [
+        194.06076049804688,
+        216.39617919921875,
+        890.3815307617188,
+        1885.96875
+      ],
+      "verdict": "REJECT_GATE2",
+      "probability": 0.9989041957311137,
+      "threshold": 0.5,
+      "ground_truth": "faulty"
+    },
+    {
+      "index": 6,
+      "confidence": 1.0,
+      "box": [
+        2056.387939453125,
+        211.1844482421875,
+        2744.509521484375,
+        1872.3370361328125
+      ],
+      "verdict": "REJECT_GATE2",
+      "probability": 0.9989003767938458,
+      "threshold": 0.5,
+      "ground_truth": "faulty"
+    }
+  ]
+}
