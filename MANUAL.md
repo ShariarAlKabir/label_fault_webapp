@@ -31,11 +31,11 @@ folder on the Pi into this folder** (next to `app16_onnx.py`):
 
 | file | needed? | why it isn't here |
 |---|---|---|
-| **`best.onnx`** | **REQUIRED — the app will not start without it** | the YOLO label cropper, unchanged from app15. It loads at startup in every mode, even ConvNeXt. |
+| **`best.onnx`** | **Only needed while `CROPPER_MODE` is `onnx`** | the YOLO label cropper, unchanged from app15. It is opened on the first ONNX detection, so with the classical cropper the file may be absent. |
 | **`detect_labels.py`** | **REQUIRED** | the classical cv2 cropper module, imported at startup, unchanged from app15. |
 | `best_model.onnx` | optional | the ResNet50 fault classifier. Only used in **CLASSIFY** mode. Not needed for the ConvNeXt (or SSIM) DETECT flow. Copy it only if you use CLASSIFY mode. |
 
-If `best.onnx` or `detect_labels.py` is missing, the app stops immediately with a clear error.
+If `detect_labels.py` is missing, the app stops immediately with a clear error. A missing `best.onnx` is only an error when the cropper is set to `onnx`, and it is reported on the first detection.
 If the three `pairnet_*` files are missing, the app still runs on SSIM and the ConvNeXt option
 just shows "MODELS NOT FOUND".
 
@@ -90,7 +90,7 @@ There are three independent choices. Two are about *models*:
 | mode | weight used | when |
 |---|---|---|
 | **onnx** (default) | `best.onnx` | normal use — the trained YOLO cropper. |
-| **classical** | none | fallback cv2 cropper if the YOLO one misses labels. Note: `best.onnx` must still be present (it loads at startup regardless). |
+| **classical** | none | fallback cv2 cropper if the YOLO one misses labels. `best.onnx` does not need to be present in this mode. |
 
 ### c) App mode — `LABEL_APP_MODE` or the mode button
 | mode | weight used | when |
@@ -137,7 +137,7 @@ fp32 in testing on x86 and the INT8 files aren't shipped here anyway.
 
 | symptom | cause / fix |
 |---|---|
-| `ONNX model not found ... best.onnx` at startup | copy `best.onnx` from your app15 folder into here (section 2). |
+| `ONNX model not found ... best.onnx` on the first detection | copy `best.onnx` from your app15 folder into here (section 2), or set `CROPPER_MODE` to `classical`. |
 | `ModuleNotFoundError: detect_labels` | copy `detect_labels.py` from your app15 folder into here. |
 | Compare tab shows "MODELS NOT FOUND" | a `pairnet_*` file is missing or in the wrong folder — all three must sit next to `app16_onnx.py`. |
 | ConvNeXt is very slow | expected on a Pi 4 (~3–8 s/label). The golden is encoded once and cached, so only the candidate is processed each time. Use SSIM if you need speed. |

@@ -1,0 +1,72 @@
+{
+  "inspection_id": "ae0b8d18343f4402b1ab369aa668991f",
+  "timestamp": "2026-12-05T15:41:06",
+  "version": "1",
+  "sample_id": "1",
+  "mode": "convnext",
+  "variant": null,
+  "recall": null,
+  "saved_image": "/home/arzon/Work/Capstone/Label_mobile_version/label_fault_webapp/results/web/20261205_154106_ae0b8d18.jpg",
+  "results": [
+    {
+      "index": 1,
+      "confidence": 1.0,
+      "box": [
+        1207.557861328125,
+        2504.789306640625,
+        3003.562255859375,
+        3327.855712890625
+      ],
+      "crop": "results/crops/ae0b8d18343f4402b1ab369aa668991f/1.jpg",
+      "verdict": "REJECT_GATE2",
+      "probability": 0.9990507507836927,
+      "threshold": 0.5,
+      "ground_truth": "faulty"
+    },
+    {
+      "index": 2,
+      "confidence": 1.0,
+      "box": [
+        114.86219024658203,
+        2203.645263671875,
+        914.6405029296875,
+        4060.218994140625
+      ],
+      "crop": "results/crops/ae0b8d18343f4402b1ab369aa668991f/2.jpg",
+      "verdict": "REJECT_GATE2",
+      "probability": 0.9983983930214844,
+      "threshold": 0.5,
+      "ground_truth": "faulty"
+    },
+    {
+      "index": 3,
+      "confidence": 1.0,
+      "box": [
+        1462.2662353515625,
+        212.8700714111328,
+        2319.097412109375,
+        1886.8382568359375
+      ],
+      "crop": "results/crops/ae0b8d18343f4402b1ab369aa668991f/3.jpg",
+      "verdict": "REJECT_GATE2",
+      "probability": 0.9915947081699596,
+      "threshold": 0.5,
+      "ground_truth": "faulty"
+    },
+    {
+      "index": 4,
+      "confidence": 1.0,
+      "box": [
+        265.59271240234375,
+        215.5371856689453,
+        1062.376953125,
+        1974.4703369140625
+      ],
+      "crop": "results/crops/ae0b8d18343f4402b1ab369aa668991f/4.jpg",
+      "verdict": "REJECT_GATE2",
+      "probability": 0.9993713780645592,
+      "threshold": 0.5,
+      "ground_truth": "faulty"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "inspection_id": "098b0a0c49184911ae8f83996229063c",
+  "timestamp": "2026-12-05T15:28:59",
+  "version": "1",
+  "sample_id": "1",
+  "mode": "convnext",
+  "variant": null,
+  "recall": null,
+  "saved_image": "/home/arzon/Work/Capstone/Label_mobile_version/label_fault_webapp/results/web/20261205_152859_098b0a0c.jpg",
+  "results": [
+    {
+      "index": 1,
+      "confidence": 1.0,
+      "box": [
+        1051.306640625,
+        3244.942138671875,
+        2785.280029296875,
+        3991.324462890625
+      ],
+      "crop": "results/crops/098b0a0c49184911ae8f83996229063c/1.jpg",
+      "verdict": "REJECT_GATE2",
+      "probability": 0.9988693503338942,
+      "threshold": 0.5,
+      "ground_truth": "faulty"
+    },
+    {
+      "index": 2,
+      "confidence": 1.0,
+      "box": [
+        1142.0810546875,
+        2357.33642578125,
+        2626.326416015625,
+        3099.44580078125
+      ],
+      "crop": "results/crops/098b0a0c49184911ae8f83996229063c/2.jpg",
+      "verdict": "REJECT_GATE2",
+      "probability": 0.6359076347143873,
+      "threshold": 0.5,
+      "ground_truth": "faulty"
+    },
+    {
+      "index": 3,
+      "confidence": 1.0,
+      "box": [
+        78.05802917480469,
+        2165.25390625,
+        942.3430786132812,
+        3956.75244140625
+      ],
+      "crop": "results/crops/098b0a0c49184911ae8f83996229063c/3.jpg",
+      "verdict": "REJECT_GATE2",
+      "probability": 0.9972979848226838,
+      "threshold": 0.5,
+      "ground_truth": "faulty"
+    },
+    {
+      "index": 4,
+      "confidence": 1.0,
+      "box": [
+        117.86457061767578,
+        140.1844482421875,
+        897.032470703125,
+        1939.7694091796875
+      ],
+      "crop": "results/crops/098b0a0c49184911ae8f83996229063c/4.jpg",
+      "verdict": "PASS",
+      "probability": 0.002604750666049963,
+      "threshold": 0.5,
+      "ground_truth": "golden"
+    },
+    {
+      "index": 5,
+      "confidence": 1.0,
+      "box": [
+        2005.152587890625,
+        122.2794189453125,
+        2910.504150390625,
+        1989.8779296875
+      ],
+      "crop": "results/crops/098b0a0c49184911ae8f83996229063c/5.jpg",
+      "verdict": "REJECT_GATE2",
+      "probability": 0.9995944387684699,
+      "threshold": 0.5,
+      "ground_truth": "faulty"
+    },
+    {
+      "index": 6,
+      "confidence": 1.0,
+      "box": [
+        1087.5748291015625,
+        98.0787353515625,
+        1936.0614013671875,
+        2149.212890625
+      ],
+      "crop": "results/crops/098b0a0c49184911ae8f83996229063c/6.jpg",
+      "verdict": "REJECT_GATE2",
+      "probability": 0.9997651802965262,
+      "threshold": 0.5,
+      "ground_truth": "faulty"
+    }
+  ]
+}

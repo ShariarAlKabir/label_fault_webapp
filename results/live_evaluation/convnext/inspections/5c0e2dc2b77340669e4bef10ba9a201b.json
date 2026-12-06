@@ -1,0 +1,73 @@
+{
+  "inspection_id": "5c0e2dc2b77340669e4bef10ba9a201b",
+  "timestamp": "2026-12-05T16:51:06",
+  "version": "1",
+  "sample_id": "5",
+  "mode": "convnext",
+  "variant": null,
+  "recall": null,
+  "saved_image": "/home/arzon/Work/Capstone/Label_mobile_version/label_fault_webapp/results/web/20261205_165106_5c0e2dc2.jpg",
+  "results": [
+    {
+      "index": 1,
+      "confidence": 1.0,
+      "box": [
+        327.6580810546875,
+        2789.507080078125,
+        1875.0257568359375,
+        3357.875244140625
+      ],
+      "crop": "results/crops/5c0e2dc2b77340669e4bef10ba9a201b/1.jpg",
+      "verdict": "PASS",
+      "probability": 0.002874539130440349,
+      "threshold": 0.5,
+      "ground_truth": "golden"
+    },
+    {
+      "index": 2,
+      "confidence": 1.0,
+      "box": [
+        384.36090087890625,
+        1695.5928955078125,
+        1927.460205078125,
+        2208.086181640625
+      ],
+      "crop": "results/crops/5c0e2dc2b77340669e4bef10ba9a201b/2.jpg",
+      "verdict": "PASS",
+      "probability": 0.002454980880213315,
+      "threshold": 0.5,
+      "ground_truth": "golden"
+    },
+    {
+      "index": 3,
+      "confidence": 1.0,
+      "box": [
+        2240.88037109375,
+        1236.2686767578125,
+        2767.3642578125,
+        2759.08154296875
+      ],
+      "crop": "results/crops/5c0e2dc2b77340669e4bef10ba9a201b/3.jpg",
+      "verdict": "REJECT_GATE2",
+      "probability": 0.7056245214255217,
+      "threshold": 0.5,
+      "ground_truth": "golden"
+    },
+    {
+      "index": 4,
+      "confidence": 1.0,
+      "box": [
+        367.5619812011719,
+        595.7579345703125,
+        1908.0263671875,
+        1130.0511474609375
+      ],
+      "crop": "results/crops/5c0e2dc2b77340669e4bef10ba9a201b/4.jpg",
+      "verdict": "PASS",
+      "probability": 0.0033091088330594364,
+      "threshold": 0.5,
+      "ground_truth": "golden"
+    }
+  ],
+  "raw_image": "/home/arzon/Work/Capstone/Label_mobile_version/label_fault_webapp/results/raw_frames/20261205_165106_5c0e2dc2.jpg"
+}

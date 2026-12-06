@@ -1,1 +1,9 @@
+# Model weights (kept out of the repo, shipped separately)
 *.onnx
+
+# Virtual environment
+venv/
+
+# Python bytecode
+__pycache__/
+*.py[cod]

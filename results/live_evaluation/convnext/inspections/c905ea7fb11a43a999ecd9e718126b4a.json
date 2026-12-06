@@ -1,0 +1,82 @@
+{
+  "inspection_id": "c905ea7fb11a43a999ecd9e718126b4a",
+  "timestamp": "2026-12-05T15:09:13",
+  "version": "1",
+  "sample_id": "1",
+  "mode": "convnext",
+  "variant": null,
+  "recall": null,
+  "saved_image": "/home/arzon/Work/Capstone/Label_mobile_version/label_fault_webapp/results/web/20261205_150912_c905ea7f.jpg",
+  "results": [
+    {
+      "index": 1,
+      "confidence": 1.0,
+      "box": [
+        -31.0982666015625,
+        2289.562744140625,
+        2959.685546875,
+        4118.302734375
+      ],
+      "crop": "results/crops/c905ea7fb11a43a999ecd9e718126b4a/1.jpg",
+      "verdict": "REJECT_GATE2",
+      "probability": 0.9992634079384031,
+      "threshold": 0.5
+    },
+    {
+      "index": 2,
+      "confidence": 1.0,
+      "box": [
+        86.19744873046875,
+        2254.906005859375,
+        1930.789794921875,
+        3077.820556640625
+      ],
+      "crop": "results/crops/c905ea7fb11a43a999ecd9e718126b4a/2.jpg",
+      "verdict": "PASS",
+      "probability": 0.0033062430665585364,
+      "threshold": 0.5
+    },
+    {
+      "index": 3,
+      "confidence": 1.0,
+      "box": [
+        2092.369873046875,
+        377.453857421875,
+        2895.746826171875,
+        2168.824462890625
+      ],
+      "crop": "results/crops/c905ea7fb11a43a999ecd9e718126b4a/3.jpg",
+      "verdict": "REJECT_GATE2",
+      "probability": 0.9997440553155559,
+      "threshold": 0.5
+    },
+    {
+      "index": 4,
+      "confidence": 1.0,
+      "box": [
+        1127.3416748046875,
+        361.60565185546875,
+        1921.5865478515625,
+        2143.81884765625
+      ],
+      "crop": "results/crops/c905ea7fb11a43a999ecd9e718126b4a/4.jpg",
+      "verdict": "REJECT_GATE2",
+      "probability": 0.9995628071084893,
+      "threshold": 0.5
+    },
+    {
+      "index": 5,
+      "confidence": 1.0,
+      "box": [
+        93.24871826171875,
+        276.3150329589844,
+        915.9825439453125,
+        2149.656982421875
+      ],
+      "crop": "results/crops/c905ea7fb11a43a999ecd9e718126b4a/5.jpg",
+      "verdict": "REJECT_GATE2",
+      "probability": 0.9938097884398807,
+      "threshold": 0.5
+    }
+  ]
+}

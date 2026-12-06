@@ -280,10 +280,10 @@ what happens to each detected label crop differs.
 
 The files that must sit next to this one:
 
-    best.onnx        (YOLO, classes: 0 = label, 1 = not_label)   — always
-                     loaded at startup regardless of the Cropper setting
-                     (only actually called for detection while Cropper =
-                     ONNX, but the file still has to exist to start the app)
+    best.onnx        (YOLO, classes: 0 = label, 1 = not_label)   — only
+                     needed while Cropper = ONNX, and opened on first use;
+                     with Cropper = Classical the file may be absent and
+                     the app starts and runs normally without it
     best_model.onnx  (ResNet50 classifier exported from best_model.zip)
                      — CLASSIFY mode only
     detect_labels.py (cv2-only classical label detector)
@@ -5300,28 +5300,56 @@ SETTINGS_LOAD_REPORT = load_settings()
 # LOAD ONNX MODEL
 # ============================================================
 
-if not MODEL_PATH.exists():
-    raise FileNotFoundError(f"\nONNX model not found!\n\nExpected:\n{MODEL_PATH}\n")
+session = None
+INPUT_NAME = None
 
-print("=" * 60)
-print("LOADING ONNX MODEL:", MODEL_PATH)
-# Explicit SessionOptions, the same ones pairnet_onnx.py already sets for
-# its own graphs. This session was created with bare defaults, which is
-# fine on a desktop but leaves two things unstated on a 4-core Pi: how many
-# threads a single operator may use, and whether the full graph-level
-# optimisation pass runs. Pinning them makes the detector's cost
-# reproducible instead of dependent on what onnxruntime infers about the
-# machine at import time.
-_det_so = ort.SessionOptions()
-_det_so.intra_op_num_threads = DETECTOR_NUM_THREADS
-_det_so.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
-session = ort.InferenceSession(str(MODEL_PATH), _det_so, providers=["CPUExecutionProvider"])
-INPUT_NAME = session.get_inputs()[0].name
-print("ONNX Runtime:", ort.__version__, "| providers:", session.get_providers())
-print("Input:", INPUT_NAME, session.get_inputs()[0].shape)
-for _o in session.get_outputs():
-    print("Output:", _o.name, _o.shape)
-print("=" * 60)
+
+def load_detector():
+    """Open the YOLO detector session, creating it on first use.
+
+    best.onnx is only read while CROPPER_MODE == "onnx". The classical
+    cropper in detect_labels.py is pure cv2 and needs no weights, so a
+    deployment that only ever uses it does not have to carry the file —
+    hence this is lazy rather than an import-time hard requirement.
+    """
+    global session, INPUT_NAME
+    if session is not None:
+        return session
+    if not MODEL_PATH.exists():
+        raise FileNotFoundError(
+            f"\nONNX model not found!\n\nExpected:\n{MODEL_PATH}\n\n"
+            f"It is needed only while the Cropper setting is 'onnx'.\n"
+            f"Set CROPPER_MODE to 'classical' (or $LABEL_CROPPER_MODE=classical) "
+            f"to detect labels with detect_labels.py instead.\n")
+    print("=" * 60)
+    print("LOADING ONNX MODEL:", MODEL_PATH)
+    # Explicit SessionOptions, the same ones pairnet_onnx.py already sets for
+    # its own graphs. This session was created with bare defaults, which is
+    # fine on a desktop but leaves two things unstated on a 4-core Pi: how many
+    # threads a single operator may use, and whether the full graph-level
+    # optimisation pass runs. Pinning them makes the detector's cost
+    # reproducible instead of dependent on what onnxruntime infers about the
+    # machine at import time.
+    _det_so = ort.SessionOptions()
+    _det_so.intra_op_num_threads = DETECTOR_NUM_THREADS
+    _det_so.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
+    session = ort.InferenceSession(str(MODEL_PATH), _det_so, providers=["CPUExecutionProvider"])
+    INPUT_NAME = session.get_inputs()[0].name
+    print("ONNX Runtime:", ort.__version__, "| providers:", session.get_providers())
+    print("Input:", INPUT_NAME, session.get_inputs()[0].shape)
+    for _o in session.get_outputs():
+        print("Output:", _o.name, _o.shape)
+    print("=" * 60)
+    return session
+
+
+if MODEL_PATH.exists():
+    print(f"[detector] {MODEL_PATH.name} available; cropper = {CROPPER_MODE}")
+elif CROPPER_MODE == "onnx":
+    print(f"[detector] WARNING: {MODEL_PATH.name} is missing and the cropper is set to "
+          f"'onnx' — detection will fail. Switch CROPPER_MODE to 'classical' or add the file.")
+else:
+    print(f"[detector] {MODEL_PATH.name} not present; using the classical cv2 cropper.")
 
 
 # ============================================================
@@ -5452,6 +5480,7 @@ def postprocess(outputs, original_image, ratio, dw, dh):
 
 @timed("detect_onnx")
 def detect_onnx(image_bgr):
+    load_detector()
     tensor, ratio, dw, dh = preprocess(image_bgr)
     outputs = session.run(None, {INPUT_NAME: tensor})
     return postprocess(outputs, image_bgr, ratio, dw, dh)

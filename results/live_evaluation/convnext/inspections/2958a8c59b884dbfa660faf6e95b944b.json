@@ -1,0 +1,102 @@
+{
+  "inspection_id": "2958a8c59b884dbfa660faf6e95b944b",
+  "timestamp": "2026-12-05T15:03:22",
+  "version": "1",
+  "sample_id": "1",
+  "mode": "convnext",
+  "variant": null,
+  "recall": null,
+  "saved_image": "/home/arzon/Work/Capstone/Label_mobile_version/label_fault_webapp/results/web/20261205_150322_2958a8c5.jpg",
+  "results": [
+    {
+      "index": 1,
+      "confidence": 1.0,
+      "box": [
+        2189.08447265625,
+        2248.2490234375,
+        2949.1201171875,
+        4091.44873046875
+      ],
+      "crop": "results/crops/2958a8c59b884dbfa660faf6e95b944b/1.jpg",
+      "verdict": "PASS",
+      "probability": 0.012510005977425279,
+      "threshold": 0.5,
+      "ground_truth": "golden"
+    },
+    {
+      "index": 2,
+      "confidence": 1.0,
+      "box": [
+        117.24287414550781,
+        2176.0888671875,
+        888.134765625,
+        3996.18212890625
+      ],
+      "crop": "results/crops/2958a8c59b884dbfa660faf6e95b944b/2.jpg",
+      "verdict": "PASS",
+      "probability": 0.00433857380924997,
+      "threshold": 0.5,
+      "ground_truth": "golden"
+    },
+    {
+      "index": 3,
+      "confidence": 1.0,
+      "box": [
+        1089.9212646484375,
+        2165.0283203125,
+        1899.7803955078125,
+        4009.3740234375
+      ],
+      "crop": "results/crops/2958a8c59b884dbfa660faf6e95b944b/3.jpg",
+      "verdict": "PASS",
+      "probability": 0.0035798313973086178,
+      "threshold": 0.5,
+      "ground_truth": "golden"
+    },
+    {
+      "index": 4,
+      "confidence": 1.0,
+      "box": [
+        2158.24853515625,
+        190.8802490234375,
+        2931.6494140625,
+        2012.6409912109375
+      ],
+      "crop": "results/crops/2958a8c59b884dbfa660faf6e95b944b/4.jpg",
+      "verdict": "PASS",
+      "probability": 0.002928617932082107,
+      "threshold": 0.5,
+      "ground_truth": "golden"
+    },
+    {
+      "index": 5,
+      "confidence": 1.0,
+      "box": [
+        145.63552856445312,
+        163.8399658203125,
+        905.671142578125,
+        1979.7332763671875
+      ],
+      "crop": "results/crops/2958a8c59b884dbfa660faf6e95b944b/5.jpg",
+      "verdict": "PASS",
+      "probability": 0.005194089336250474,
+      "threshold": 0.5,
+      "ground_truth": "golden"
+    },
+    {
+      "index": 6,
+      "confidence": 1.0,
+      "box": [
+        1151.66650390625,
+        155.8739013671875,
+        1952.392333984375,
+        1993.3201904296875
+      ],
+      "crop": "results/crops/2958a8c59b884dbfa660faf6e95b944b/6.jpg",
+      "verdict": "PASS",
+      "probability": 0.005399886171073756,
+      "threshold": 0.5,
+      "ground_truth": "golden"
+    }
+  ]
+}

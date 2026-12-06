@@ -1,0 +1,73 @@
+{
+  "inspection_id": "e34d91a2a5f749dd8fe969030d8cd1f2",
+  "timestamp": "2026-12-05T17:00:46",
+  "version": "1",
+  "sample_id": "5",
+  "mode": "convnext",
+  "variant": null,
+  "recall": null,
+  "saved_image": "/home/arzon/Work/Capstone/Label_mobile_version/label_fault_webapp/results/web/20261205_170046_e34d91a2.jpg",
+  "results": [
+    {
+      "index": 1,
+      "confidence": 1.0,
+      "box": [
+        292.5381164550781,
+        2183.554443359375,
+        1843.487548828125,
+        2719.051025390625
+      ],
+      "crop": "results/crops/e34d91a2a5f749dd8fe969030d8cd1f2/1.jpg",
+      "verdict": "REJECT_GATE2",
+      "probability": 0.9763024600684459,
+      "threshold": 0.5,
+      "ground_truth": "faulty"
+    },
+    {
+      "index": 2,
+      "confidence": 1.0,
+      "box": [
+        2088.13720703125,
+        1560.477783203125,
+        2748.39501953125,
+        3148.083740234375
+      ],
+      "crop": "results/crops/e34d91a2a5f749dd8fe969030d8cd1f2/2.jpg",
+      "verdict": "REJECT_GATE2",
+      "probability": 0.9999578187684548,
+      "threshold": 0.5,
+      "ground_truth": "faulty"
+    },
+    {
+      "index": 3,
+      "confidence": 1.0,
+      "box": [
+        251.29974365234375,
+        1276.9937744140625,
+        1817.733154296875,
+        1861.2398681640625
+      ],
+      "crop": "results/crops/e34d91a2a5f749dd8fe969030d8cd1f2/3.jpg",
+      "verdict": "REJECT_GATE2",
+      "probability": 0.9999747884330101,
+      "threshold": 0.5,
+      "ground_truth": "faulty"
+    },
+    {
+      "index": 4,
+      "confidence": 1.0,
+      "box": [
+        270.773681640625,
+        357.87274169921875,
+        1835.005859375,
+        971.7905883789062
+      ],
+      "crop": "results/crops/e34d91a2a5f749dd8fe969030d8cd1f2/4.jpg",
+      "verdict": "REJECT_GATE2",
+      "probability": 0.9995364246068136,
+      "threshold": 0.5,
+      "ground_truth": "faulty"
+    }
+  ],
+  "raw_image": "/home/arzon/Work/Capstone/Label_mobile_version/label_fault_webapp/results/raw_frames/20261205_170046_e34d91a2.jpg"
+}

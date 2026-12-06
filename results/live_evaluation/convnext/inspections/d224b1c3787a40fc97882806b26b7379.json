@@ -1,0 +1,88 @@
+{
+  "inspection_id": "d224b1c3787a40fc97882806b26b7379",
+  "timestamp": "2026-12-05T16:57:25",
+  "version": "1",
+  "sample_id": "5",
+  "mode": "convnext",
+  "variant": null,
+  "recall": null,
+  "saved_image": "/home/arzon/Work/Capstone/Label_mobile_version/label_fault_webapp/results/web/20261205_165724_d224b1c3.jpg",
+  "results": [
+    {
+      "index": 1,
+      "confidence": 1.0,
+      "box": [
+        594.1900024414062,
+        2831.761474609375,
+        2140.449462890625,
+        3371.058349609375
+      ],
+      "crop": "results/crops/d224b1c3787a40fc97882806b26b7379/1.jpg",
+      "verdict": "PASS",
+      "probability": 0.0026240191876657102,
+      "threshold": 0.5,
+      "ground_truth": "golden"
+    },
+    {
+      "index": 2,
+      "confidence": 1.0,
+      "box": [
+        626.9627075195312,
+        1961.5130615234375,
+        2167.32080078125,
+        2494.781005859375
+      ],
+      "crop": "results/crops/d224b1c3787a40fc97882806b26b7379/2.jpg",
+      "verdict": "PASS",
+      "probability": 0.004748409894219998,
+      "threshold": 0.5,
+      "ground_truth": "golden"
+    },
+    {
+      "index": 3,
+      "confidence": 1.0,
+      "box": [
+        2412.0888671875,
+        1260.65771484375,
+        2935.466796875,
+        2776.177734375
+      ],
+      "crop": "results/crops/d224b1c3787a40fc97882806b26b7379/3.jpg",
+      "verdict": "REJECT_GATE2",
+      "probability": 0.881654139256571,
+      "threshold": 0.5,
+      "ground_truth": "golden"
+    },
+    {
+      "index": 4,
+      "confidence": 1.0,
+      "box": [
+        634.0027465820312,
+        1092.68896484375,
+        2188.905029296875,
+        1669.1826171875
+      ],
+      "crop": "results/crops/d224b1c3787a40fc97882806b26b7379/4.jpg",
+      "verdict": "PASS",
+      "probability": 0.0034913252933982406,
+      "threshold": 0.5,
+      "ground_truth": "golden"
+    },
+    {
+      "index": 5,
+      "confidence": 1.0,
+      "box": [
+        687.20849609375,
+        257.328125,
+        2242.253173828125,
+        825.376953125
+      ],
+      "crop": "results/crops/d224b1c3787a40fc97882806b26b7379/5.jpg",
+      "verdict": "PASS",
+      "probability": 0.006152134883757495,
+      "threshold": 0.5,
+      "ground_truth": "golden"
+    }
+  ],
+  "raw_image": "/home/arzon/Work/Capstone/Label_mobile_version/label_fault_webapp/results/raw_frames/20261205_165724_d224b1c3.jpg"
+}

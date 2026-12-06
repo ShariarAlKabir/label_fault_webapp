@@ -16,10 +16,20 @@ OK, BAD, SKIP = "  OK  ", " MISS ", "  --  "
 CODE = ["app22_onnx.py", "detect_labels.py", "pairnet_onnx.py",
         "pairnet_meta.json", "settings.json", "gvf_models.json", "requirements.txt"]
 APP_WEIGHTS = {
-    "best.onnx":            "YOLO detector - app REFUSES TO START without it (even headless import)",
     "pairnet_encoder.onnx": "PairNet encoder - pairnet_p_faulty is feature 15 of 15",
     "pairnet_head.onnx":    "PairNet head",
 }
+# Needed only while the cropper is 'onnx'; detect_labels.py needs no weights.
+CROPPER_WEIGHT = ("best.onnx", "YOLO detector - only used while CROPPER_MODE = onnx")
+
+
+def cropper_mode():
+    try:
+        saved = json.load(open(HERE / "settings.json"))
+        saved = saved.get("settings", saved)
+        return str(saved.get("CROPPER_MODE", "onnx")).strip().lower()
+    except Exception:
+        return "onnx"
 OPTIONAL = {"best_model.onnx": "ResNet50 defect classifier - CLASSIFY mode only",
             "gvf_onnx.py":     "GVF wrapper module (written; import it from your call site)"}
 
@@ -90,6 +100,18 @@ def main():
         print("\nFATAL: gvf_models.json missing, cannot check models.")
         return 1
     man = json.load(open(HERE / "gvf_models.json"))
+
+    mode = cropper_mode()
+    name, why = CROPPER_WEIGHT
+    print(f"\ncropper weights   (CROPPER_MODE = {mode})")
+    path = HERE / name
+    if path.exists():
+        print(f" [{OK}] {name:22s} {path.stat().st_size/1e6:6.1f} MB  sha256:{sha(path)}")
+    elif mode == "onnx":
+        print(f" [{BAD}] {name:22s} <- {why}")
+        missing.append(name)
+    else:
+        print(f" [{SKIP}] {name:22s} not needed - cropper is 'classical' (detect_labels.py, cv2 only)")
 
     print("\napp weights (required)")
     for n, why in APP_WEIGHTS.items():

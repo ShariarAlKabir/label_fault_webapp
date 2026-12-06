@@ -2,18 +2,19 @@
   "mode": "ssim",
   "positive_class": "faulty",
   "counts": {
-    "true_positive": 0,
-    "false_positive": 0,
-    "true_negative": 14,
-    "false_negative": 0
+    "true_positive": 40,
+    "false_positive": 44,
+    "true_negative": 25,
+    "false_negative": 23
   },
-  "labeled": 14,
-  "pending": 11,
-  "precision": null,
-  "recall": null,
-  "accuracy": 1.0,
-  "f1": null,
-  "specificity": 1.0,
-  "false_reject_rate": 0.0,
-  "false_accept_rate": null
+  "labeled": 132,
+  "pending": 5,
+  "errors": 0,
+  "precision": 0.47619047619047616,
+  "recall": 0.6349206349206349,
+  "accuracy": 0.49242424242424243,
+  "f1": 0.54421768707483,
+  "specificity": 0.36231884057971014,
+  "false_reject_rate": 0.6376811594202898,
+  "false_accept_rate": 0.36507936507936506
 }

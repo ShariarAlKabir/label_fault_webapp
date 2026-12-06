@@ -2,18 +2,19 @@
   "mode": "gvf",
   "positive_class": "faulty",
   "counts": {
-    "true_positive": 0,
-    "false_positive": 0,
-    "true_negative": 40,
-    "false_negative": 1
+    "true_positive": 55,
+    "false_positive": 1,
+    "true_negative": 68,
+    "false_negative": 8
   },
-  "labeled": 41,
-  "pending": 32,
-  "precision": null,
-  "recall": 0.0,
-  "accuracy": 0.975609756097561,
-  "f1": 0.0,
-  "specificity": 1.0,
-  "false_reject_rate": 0.0,
-  "false_accept_rate": 1.0
+  "labeled": 132,
+  "pending": 5,
+  "errors": 0,
+  "precision": 0.9821428571428571,
+  "recall": 0.873015873015873,
+  "accuracy": 0.9318181818181818,
+  "f1": 0.9243697478991597,
+  "specificity": 0.9855072463768116,
+  "false_reject_rate": 0.014492753623188406,
+  "false_accept_rate": 0.12698412698412698
 }

@@ -20,7 +20,7 @@ To be copied in **on the Pi** (they already exist there, in the deployed
 | --- | --- | --- |
 | `pairnet_encoder.onnx` | ~100 MB | required - `pairnet_p_faulty` is feature 15 of 15 |
 | `pairnet_head.onnx` | ~5 MB | required |
-| `best.onnx` | ~12 MB | loaded at startup (`app22_onnx.py:5303`) though never called while `CROPPER_MODE: "classical"` |
+| `best.onnx` | ~12 MB | opened on first use by `load_detector()`; not required while `CROPPER_MODE: "classical"` |
 
 Put all three in this folder's **root**, next to `pairnet_meta.json` -
 `pairnet_onnx.py` resolves the encoder/head paths relative to wherever it

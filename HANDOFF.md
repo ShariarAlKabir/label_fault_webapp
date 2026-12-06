@@ -57,7 +57,8 @@ Both share one input contract, so one wrapper serves both.
 
 1. **Three weight files must be copied into this folder's root** (they already
    exist on this Pi, in the deployed `final_ui/k_fold_app17/`):
-   `pairnet_encoder.onnx`, `pairnet_head.onnx`, `best.onnx`.
+   `pairnet_encoder.onnx`, `pairnet_head.onnx` (and `best.onnx` only when
+   `CROPPER_MODE: "onnx"`).
    Then run `python3 check_deploy.py` — it must print READY.
 2. **The call site.** Nothing calls the model yet. `app22_onnx.py` contains zero
    references to it.
@@ -109,7 +110,8 @@ print(out.verdict, out.p_faulty, out.threshold, out.variant)
   pairs. The variant-specific filenames exist because both Kaggle runs export
   under the identical name.
 * **Don't use P >= 0.5.** Use the variant's operating point.
-* `best.onnx` is loaded at module scope (`app22_onnx.py:5303`), so even a
+* `best.onnx` is opened lazily by `load_detector()` on the first ONNX detection,
+  so it is optional while `CROPPER_MODE: "classical"`. Formerly loaded at module scope, so even a
   headless `import app22_onnx` fails without it — despite
   `settings.json` setting `CROPPER_MODE: "classical"`, which means it is never
   actually called for detection.

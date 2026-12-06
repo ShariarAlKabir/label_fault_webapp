@@ -8,6 +8,7 @@ import json
 import math
 import os
 import re
+import shutil
 import uuid
 import threading
 import time
@@ -177,7 +178,141 @@ def analyze_goldens(A, goldens, calibrations, inspector):
 
 
 EVAL_ROOT = BASE / 'results' / 'live_evaluation'
+CROP_ROOT = BASE / 'results' / 'crops'
+# The frame exactly as the camera sent it, with no detection boxes drawn on
+# it. results/web keeps the annotated copy for reading a result at a glance;
+# these are the ones to train a better cropper on, so they are never drawn on.
+RAW_ROOT = BASE / 'results' / 'raw_frames'
+DATASET_ROOT = BASE / 'results' / 'new_dataset'
+TRUTHS = ('golden', 'faulty')
 MODES = ('ssim', 'gvf', 'convnext')
+
+
+# Inspections wait here until they are kept or discarded, so a capture the
+# cropper handled badly can be thrown away before it reaches any record,
+# metric or dataset folder. Nothing in here has been written to results/
+# except its staged crops and frame, which a discard deletes.
+PENDING = {}
+MAX_PENDING = 5
+
+
+def remember_pending(inspection_id, records, name, frame, sample_id, raw_frame=None):
+    while len(PENDING) >= MAX_PENDING:
+        drop_pending(next(iter(PENDING)))
+    PENDING[inspection_id] = {'records': records, 'name': name, 'frame': frame,
+                              'sample_id': sample_id, 'raw_frame': raw_frame}
+
+
+def drop_pending(inspection_id):
+    """Forget a pending capture and delete everything staged for it."""
+    PENDING.pop(inspection_id, None)
+    shutil.rmtree(CROP_ROOT / inspection_id, ignore_errors=True)
+    try:
+        for plot in pipeline().DEBUG_DIR.glob(f'debug_web_{inspection_id}_*.png'):
+            plot.unlink(missing_ok=True)
+    except Exception:
+        pass
+    for state in VERSION_STATES.values():
+        if state.get('inspection_id') == inspection_id:
+            state['debug_jobs'], state['inspection_id'] = {}, None
+
+
+def commit_inspection(inspection_id):
+    """Write a pending capture to the records, metrics and CSV reports."""
+    pending = PENDING.pop(inspection_id, None)
+    if pending is None:
+        raise ValueError('This capture is no longer waiting to be kept. Inspect the label again.')
+    output_dir = BASE / 'results' / 'web'
+    output_dir.mkdir(parents=True, exist_ok=True)
+    target = output_dir / (pending['name'] + '.jpg')
+    shutil.copyfile(pending['frame'], target)
+    Path(pending['frame']).unlink(missing_ok=True)   # the crops stay; the frame now lives in results/web
+    raw_target = None
+    if pending.get('raw_frame') and Path(pending['raw_frame']).exists():
+        RAW_ROOT.mkdir(parents=True, exist_ok=True)
+        raw_target = RAW_ROOT / (pending['name'] + Path(pending['raw_frame']).suffix)
+        shutil.copyfile(pending['raw_frame'], raw_target)
+        Path(pending['raw_frame']).unlink(missing_ok=True)
+    sample_id = pending['sample_id']
+    for mode, record in pending['records'].items():
+        record['saved_image'] = str(target)
+        record['raw_image'] = str(raw_target) if raw_target else None
+        write_json(EVAL_ROOT / mode / 'inspections' / (inspection_id + '.json'), record)
+        evaluation_metrics(mode)
+        evaluation_metrics(mode, sample_id)
+        update_csv_reports(mode)
+    return {'ok': True, 'saved': pending['name'], 'sample_id': sample_id, 'recorded': True}
+
+
+def discard_inspection(inspection_id):
+    if inspection_id not in PENDING:
+        raise ValueError('This capture is no longer waiting; there is nothing to discard.')
+    drop_pending(inspection_id)
+    return {'ok': True, 'discarded': inspection_id}
+
+
+def method_label(mode):
+    return {'ssim': 'SSIM', 'gvf': 'GVF', 'convnext': 'PairNet'}.get(mode, mode)
+
+
+def raw_suffix(data):
+    """Extension for the bytes the browser sent, so they can be stored verbatim."""
+    if data[:2] == b'\xff\xd8':
+        return '.jpg'
+    if data[:8] == b'\x89PNG\r\n\x1a\n':
+        return '.png'
+    if data[:4] == b'RIFF' and data[8:12] == b'WEBP':
+        return '.webp'
+    return None
+
+
+def stage_raw_frame(inspection_id, image, source=None):
+    """Stage the undrawn frame. The browser's own bytes are kept when the
+    format is one we recognise, so no generation of JPEG loss is added."""
+    suffix = raw_suffix(source) if source else None
+    path = CROP_ROOT / inspection_id / ('raw' + (suffix or '.jpg'))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if suffix:
+        path.write_bytes(source)
+    elif not cv2.imwrite(str(path), image, [cv2.IMWRITE_JPEG_QUALITY, 95]):
+        raise RuntimeError('Could not save the unannotated frame.')
+    return path
+
+
+def crop_file(inspection_id, index):
+    """Where a detection's cropped label is kept until its ground truth is chosen."""
+    return CROP_ROOT / inspection_id / f'{index}.jpg'
+
+
+def dataset_file(sample_id, truth, inspection_id, index):
+    return DATASET_ROOT / ('sample_' + sample_id) / truth / f'{inspection_id}_{index}.jpg'
+
+
+def save_crop(inspection_id, index, crop):
+    path = crop_file(inspection_id, index)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if not cv2.imwrite(str(path), crop):
+        raise RuntimeError('Could not save the detection crop.')
+    return path
+
+
+def file_crop(sample_id, inspection_id, index, truth):
+    """Put a labelled crop under new_dataset/sample_<id>/<truth>/ and drop the other class.
+
+    Re-labelling a detection moves it, so a crop is never filed as golden and faulty at once.
+    """
+    if not (sample_id and SAMPLE_ID.fullmatch(sample_id) and truth in TRUTHS):
+        return None
+    source = crop_file(inspection_id, index)
+    for other in TRUTHS:
+        if other != truth:
+            dataset_file(sample_id, other, inspection_id, index).unlink(missing_ok=True)
+    if not source.exists():
+        return None
+    target = dataset_file(sample_id, truth, inspection_id, index)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(source, target)
+    return target
 
 
 def write_json(path, obj):
@@ -187,11 +322,38 @@ def write_json(path, obj):
     temporary.replace(path)
 
 
+SAMPLE_ID = re.compile(r'[A-Za-z0-9][A-Za-z0-9_-]{0,63}')
+
+
+def report_folder(mode):
+    """Folder holding a mode's reports; PairNet's are filed under its model name."""
+    return EVAL_ROOT / ('pairnet' if mode == 'convnext' else mode)
+
+
+def load_records(mode, sample_id=None):
+    """Every stored inspection for a mode, optionally narrowed to one sample number.
+
+    The records are the only copy; per-sample views are derived from their sample_id.
+    """
+    records = [json.loads(path.read_text(encoding='utf-8')) for path in (EVAL_ROOT / mode / 'inspections').glob('*.json')]
+    return records if sample_id is None else [r for r in records if r.get('sample_id') == sample_id]
+
+
+def known_samples():
+    ids = set()
+    for mode in MODES:
+        ids |= {r['sample_id'] for r in load_records(mode)
+                if isinstance(r.get('sample_id'), str) and SAMPLE_ID.fullmatch(r['sample_id'])}
+    return sorted(ids)
+
+
 def evaluation_metrics(mode, sample_id=None):
     if mode not in MODES:
         raise ValueError('Invalid comparison mode.')
-    folder = EVAL_ROOT / mode if sample_id is None else EVAL_ROOT / 'samples' / sample_id / mode
-    records = [json.loads(path.read_text(encoding='utf-8')) for path in (folder / 'inspections').glob('*.json')]
+    if sample_id is not None and not SAMPLE_ID.fullmatch(sample_id):
+        raise ValueError('Invalid sample number.')
+    folder = EVAL_ROOT / mode if sample_id is None else report_folder(mode) / ('sample_' + sample_id)
+    records = load_records(mode, sample_id)
     values = metrics_from_records(records)
     counts = {key: values.pop(key) for key in ('true_positive', 'false_positive', 'true_negative', 'false_negative')}
     metrics = {'mode': mode, 'positive_class': 'faulty', 'counts': counts, **values}
@@ -233,8 +395,8 @@ def write_csv(path, rows):
 
 
 def update_csv_reports(mode):
-    records = [json.loads(path.read_text(encoding='utf-8')) for path in (EVAL_ROOT / mode / 'inspections').glob('*.json')]
-    folder = EVAL_ROOT / ('pairnet' if mode == 'convnext' else mode)
+    records = load_records(mode)
+    folder = report_folder(mode)
     samples = sorted({r['sample_id'] for r in records if r.get('sample_id')})
     overall = [dict(scope='overall', excluded_sample='', **metrics_from_records(records))]
     for sample in samples:
@@ -260,6 +422,8 @@ def label_result(payload):
     inspection_id, truth = payload.get('inspection_id'), payload.get('truth')
     if truth not in ('golden', 'faulty') or not isinstance(inspection_id, str) or not re.fullmatch(r'[0-9a-f]{32}', inspection_id):
         raise ValueError('Invalid result label request.')
+    if inspection_id in PENDING:
+        commit_inspection(inspection_id)
     paths = [EVAL_ROOT / mode / 'inspections' / (inspection_id + '.json') for mode in MODES]
     paths = [path for path in paths if path.exists()]
     if not paths:
@@ -271,17 +435,16 @@ def label_result(payload):
             raise ValueError('Detection not found.')
         item['ground_truth'] = truth
         write_json(path, record)
-        if record.get('sample_id'):
-            write_json(EVAL_ROOT / 'samples' / record['sample_id'] / record['mode'] / 'inspections' / path.name, record)
+    filed = file_crop(record.get('sample_id'), inspection_id, payload.get('index'), truth)
     for mode in MODES:
         evaluation_metrics(mode)
         if record.get('sample_id'):
             evaluation_metrics(mode, record['sample_id'])
         update_csv_reports(mode)
-    return {'ok': True}
+    return {'ok': True, 'crop': str(filed.relative_to(BASE)) if filed else None}
 
 
-def inspect_image(image, action, mode='gvf', variant='sample', recall='default', version='1', sample_id=''):
+def inspect_image(image, action, mode='gvf', variant='sample', recall='default', version='1', sample_id='', source=None):
     A = pipeline()
     if not isinstance(sample_id, str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,63}', sample_id):
         raise ValueError('Enter a sample number using letters, numbers, underscores or hyphens.')
@@ -351,6 +514,7 @@ def inspect_image(image, action, mode='gvf', variant='sample', recall='default',
         methods = {}
         thumbnail = None
         if crop.size:
+            common['crop'] = str(save_crop(inspection_id, i, crop).relative_to(BASE))
             scale = min(1.0, 600.0 / max(crop.shape[:2]))
             thumbnail = image_url(cv2.resize(crop, None, fx=scale, fy=scale) if scale < 1 else crop)
         if crop.size == 0 or min(crop.shape[:2]) < A.MIN_CROP_DIM:
@@ -402,22 +566,41 @@ def inspect_image(image, action, mode='gvf', variant='sample', recall='default',
         item = dict(common, methods=methods, thumbnail=thumbnail, debug_available=i in jobs)
         results.append(item)
         A.draw_verdict_box(annotated, det['box'], methods['gvf']['verdict'] == 'PASS', f"#{i} GVF {methods['gvf']['verdict']}")
-    output_dir = BASE / 'results' / 'web'
-    output_dir.mkdir(parents=True, exist_ok=True)
-    name = time.strftime('%Y%m%d_%H%M%S') + '_' + inspection_id[:8]
-    if not cv2.imwrite(str(output_dir / (name + '.jpg')), annotated):
-        raise RuntimeError('Could not save result image.')
+    # An inspection is all-or-nothing. If any method errored, recording the
+    # ones that worked would leave the three pipelines measuring different
+    # sets of detections, and the re-capture needed to recover the failed
+    # method would then double-count the methods that had already succeeded.
+    failures = {}
     for m in MODES:
-        record = {'inspection_id': inspection_id, 'timestamp': time.strftime('%Y-%m-%dT%H:%M:%S'), 'version': version,
-                  'sample_id': sample_id, 'mode': m, 'variant': variant if m == 'gvf' else None,
-                  'recall': recall if m == 'gvf' else None, 'saved_image': str(output_dir / (name + '.jpg')), 'results': by_mode[m]}
-        write_json(EVAL_ROOT / m / 'inspections' / (inspection_id + '.json'), record)
-        write_json(EVAL_ROOT / 'samples' / sample_id / m / 'inspections' / (inspection_id + '.json'), record)
-        evaluation_metrics(m)
-        evaluation_metrics(m, sample_id)
-        update_csv_reports(m)
+        for entry in by_mode[m]:
+            if entry.get('verdict') == 'ERROR':
+                failures.setdefault(m, (entry.get('error') or 'unknown error').strip().splitlines()[0])
+    if failures:
+        shutil.rmtree(CROP_ROOT / inspection_id, ignore_errors=True)
+        STATE['debug_jobs'], STATE['inspection_id'] = jobs, inspection_id
+        detail = '; '.join(f'{method_label(m)}: {why}' for m, why in sorted(failures.items()))
+        return {'results': results, 'image': image_url(annotated), 'saved': None,
+                'sample_id': sample_id, 'inspection_id': inspection_id, 'recorded': False,
+                'failed_methods': sorted(failures),
+                'message': f'Nothing was recorded for any method, so no scores changed. '
+                           f'Failed — {detail}. Fix that, then inspect this label again.'}
+    # Hold the capture instead of storing it, so a frame the cropper handled
+    # badly can be discarded before it reaches any record or the dataset.
+    name = time.strftime('%Y%m%d_%H%M%S') + '_' + inspection_id[:8]
+    frame = CROP_ROOT / inspection_id / 'frame.jpg'
+    frame.parent.mkdir(parents=True, exist_ok=True)
+    if not cv2.imwrite(str(frame), annotated):
+        raise RuntimeError('Could not save result image.')
+    raw_frame = stage_raw_frame(inspection_id, image, source)
+    records = {m: {'inspection_id': inspection_id, 'timestamp': time.strftime('%Y-%m-%dT%H:%M:%S'), 'version': version,
+                   'sample_id': sample_id, 'mode': m, 'variant': variant if m == 'gvf' else None,
+                   'recall': recall if m == 'gvf' else None, 'saved_image': None, 'results': by_mode[m]}
+               for m in MODES}
+    remember_pending(inspection_id, records, name, frame, sample_id, raw_frame)
     STATE['debug_jobs'], STATE['inspection_id'] = jobs, inspection_id
-    return {'results': results, 'image': image_url(annotated), 'saved': name, 'sample_id': sample_id, 'inspection_id': inspection_id}
+    return {'results': results, 'image': image_url(annotated), 'saved': None, 'sample_id': sample_id,
+            'inspection_id': inspection_id, 'recorded': False, 'pending': True, 'failed_methods': [],
+            'message': 'Nothing is stored yet. Keep this capture to record it, or discard it.'}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -434,8 +617,7 @@ class Handler(BaseHTTPRequestHandler):
             try:
                 with LOCK:
                     result = {mode: evaluation_metrics(mode) for mode in MODES}
-                    sample_root = EVAL_ROOT / 'samples'
-                    result['samples'] = {p.name: {mode: evaluation_metrics(mode, p.name) for mode in MODES} for p in sample_root.iterdir() if p.is_dir() and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,63}', p.name)} if sample_root.exists() else {}
+                    result['samples'] = {sample: {mode: evaluation_metrics(mode, sample) for mode in MODES} for sample in known_samples()}
                 self.send_json(200, result)
             except Exception as exc:
                 self.send_json(500, {'error': str(exc)})
@@ -464,7 +646,8 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_POST(self):
-        if self.path not in ('/api/inspect', '/api/settings', '/api/debug', '/api/reset-v2', '/api/label'):
+        if self.path not in ('/api/inspect', '/api/settings', '/api/debug', '/api/reset-v2', '/api/label',
+                             '/api/keep', '/api/discard'):
             self.send_error(404)
             return
         try:
@@ -475,6 +658,14 @@ class Handler(BaseHTTPRequestHandler):
             if self.path == '/api/label':
                 with LOCK:
                     result = label_result(payload)
+                self.send_json(200, result)
+                return
+            if self.path in ('/api/keep', '/api/discard'):
+                inspection_id = payload.get('inspection_id')
+                if not isinstance(inspection_id, str) or not re.fullmatch(r'[0-9a-f]{32}', inspection_id):
+                    raise ValueError('Invalid capture reference.')
+                with LOCK:
+                    result = (commit_inspection if self.path == '/api/keep' else discard_inspection)(inspection_id)
                 self.send_json(200, result)
                 return
             if self.path == '/api/reset-v2':
@@ -511,7 +702,7 @@ class Handler(BaseHTTPRequestHandler):
             with LOCK:
                 version = str(payload.get('version', '1'))
                 select_version(version)
-                result = inspect_image(image, action, payload.get('mode', 'gvf'), payload.get('variant', 'sample'), payload.get('recall', 'default'), version, payload.get('sample_id', ''))
+                result = inspect_image(image, action, payload.get('mode', 'gvf'), payload.get('variant', 'sample'), payload.get('recall', 'default'), version, payload.get('sample_id', ''), source=raw)
             self.send_json(200, result)
         except Exception as exc:
             self.send_json(400, {'error': str(exc)})

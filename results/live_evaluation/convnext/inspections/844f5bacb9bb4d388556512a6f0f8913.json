@@ -1,0 +1,57 @@
+{
+  "inspection_id": "844f5bacb9bb4d388556512a6f0f8913",
+  "timestamp": "2026-12-05T15:01:02",
+  "version": "1",
+  "sample_id": "1",
+  "mode": "convnext",
+  "variant": null,
+  "recall": null,
+  "saved_image": "/home/arzon/Work/Capstone/Label_mobile_version/label_fault_webapp/results/web/20261205_150102_844f5bac.jpg",
+  "results": [
+    {
+      "index": 1,
+      "confidence": 1.0,
+      "box": [
+        526.8411865234375,
+        2747.503173828125,
+        2336.45068359375,
+        3531.717529296875
+      ],
+      "crop": "results/crops/844f5bacb9bb4d388556512a6f0f8913/1.jpg",
+      "verdict": "REJECT_GATE2",
+      "probability": 0.9964065271790542,
+      "threshold": 0.5,
+      "ground_truth": "faulty"
+    },
+    {
+      "index": 2,
+      "confidence": 1.0,
+      "box": [
+        1719.804443359375,
+        612.6452026367188,
+        2473.357666015625,
+        2432.710205078125
+      ],
+      "crop": "results/crops/844f5bacb9bb4d388556512a6f0f8913/2.jpg",
+      "verdict": "PASS",
+      "probability": 0.01827396804772097,
+      "threshold": 0.5,
+      "ground_truth": "faulty"
+    },
+    {
+      "index": 3,
+      "confidence": 1.0,
+      "box": [
+        268.7756652832031,
+        597.4778442382812,
+        1082.1376953125,
+        2444.952880859375
+      ],
+      "crop": "results/crops/844f5bacb9bb4d388556512a6f0f8913/3.jpg",
+      "verdict": "PASS",
+      "probability": 0.004439236856003433,
+      "threshold": 0.5,
+      "ground_truth": "golden"
+    }
+  ]
+}

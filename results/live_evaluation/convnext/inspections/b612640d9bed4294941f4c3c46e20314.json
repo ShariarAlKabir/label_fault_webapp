@@ -1,0 +1,43 @@
+{
+  "inspection_id": "b612640d9bed4294941f4c3c46e20314",
+  "timestamp": "2026-12-05T17:19:56",
+  "version": "1",
+  "sample_id": "14",
+  "mode": "convnext",
+  "variant": null,
+  "recall": null,
+  "saved_image": "/home/arzon/Work/Capstone/Label_mobile_version/label_fault_webapp/results/web/20261205_171956_b612640d.jpg",
+  "results": [
+    {
+      "index": 1,
+      "confidence": 1.0,
+      "box": [
+        760.5845947265625,
+        2429.47607421875,
+        2229.697265625,
+        3094.02685546875
+      ],
+      "crop": "results/crops/b612640d9bed4294941f4c3c46e20314/1.jpg",
+      "verdict": "REJECT_GATE2",
+      "probability": 0.9967926008065314,
+      "threshold": 0.5,
+      "ground_truth": "faulty"
+    },
+    {
+      "index": 2,
+      "confidence": 1.0,
+      "box": [
+        819.6561889648438,
+        1006.8900146484375,
+        2354.477294921875,
+        1712.6422119140625
+      ],
+      "crop": "results/crops/b612640d9bed4294941f4c3c46e20314/2.jpg",
+      "verdict": "REJECT_GATE2",
+      "probability": 0.8346434446735665,
+      "threshold": 0.5,
+      "ground_truth": "faulty"
+    }
+  ],
+  "raw_image": "/home/arzon/Work/Capstone/Label_mobile_version/label_fault_webapp/results/raw_frames/20261205_171956_b612640d.jpg"
+}
