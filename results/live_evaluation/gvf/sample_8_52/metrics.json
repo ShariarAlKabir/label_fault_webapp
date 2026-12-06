@@ -1,0 +1,20 @@
+{
+  "mode": "gvf",
+  "positive_class": "faulty",
+  "counts": {
+    "true_positive": 0,
+    "false_positive": 0,
+    "true_negative": 28,
+    "false_negative": 0
+  },
+  "labeled": 28,
+  "pending": 0,
+  "errors": 0,
+  "precision": null,
+  "recall": null,
+  "accuracy": 1.0,
+  "f1": null,
+  "specificity": 1.0,
+  "false_reject_rate": 0.0,
+  "false_accept_rate": null
+}

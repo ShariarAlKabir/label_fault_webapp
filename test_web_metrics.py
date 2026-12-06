@@ -1,4 +1,5 @@
 import json
+import csv
 import tempfile
 import unittest
 from pathlib import Path
@@ -51,6 +52,20 @@ class EvaluationMetricsTest(unittest.TestCase):
         self.assertIsNone(m['recall'])
         self.assertIsNone(m['f1'])
         self.assertEqual(m['accuracy'], 1)
+
+    def test_timing_csv_preserves_each_detection_and_old_records(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(web_app, 'EVAL_ROOT', Path(tmp)):
+            record = {'inspection_id': 'a' * 32, 'sample_id': '1', 'results': [
+                {'index': 1, 'verdict': 'PASS', 'computation_time_ms': 12.5},
+                {'index': 2, 'verdict': 'PASS', 'computation_time_ms': 7.25},
+                {'index': 3, 'verdict': 'PASS'},
+            ]}
+            web_app.write_json(Path(tmp) / 'convnext' / 'inspections' / ('a' * 32 + '.json'), record)
+            web_app.update_csv_reports('convnext')
+            with (Path(tmp) / 'pairnet' / 'sample_1' / 'computation_times.csv').open(newline='') as stream:
+                rows = list(csv.DictReader(stream))
+            self.assertEqual([row['detection'] for row in rows], ['1', '2', '3'])
+            self.assertEqual([row['computation_time_ms'] for row in rows], ['12.5', '7.25', ''])
 
 
 class DatasetCropTest(unittest.TestCase):
@@ -120,6 +135,9 @@ class AtomicInspectionTest(unittest.TestCase):
 
                 self.assertFalse(result['recorded'])
                 self.assertEqual(result['failed_methods'], ['convnext', 'gvf'])
+                for detection in result['results']:
+                    for method in web_app.MODES:
+                        self.assertGreaterEqual(detection['methods'][method]['computation_time_ms'], 0)
                 self.assertIsNone(result['saved'])
                 # SSIM succeeded, but nothing may be stored for it either.
                 for mode in web_app.MODES:

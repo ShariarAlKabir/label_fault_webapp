@@ -404,15 +404,21 @@ def update_csv_reports(mode):
         sample_folder = folder / ('sample_' + sample)
         write_csv(sample_folder / 'performance.csv', [dict(scope='sample', sample_id=sample, **metrics_from_records(subset))])
         rows = []
+        timing_rows = []
         for record in subset:
             for item in record['results']:
                 rows.append(dict(inspection_id=record['inspection_id'], timestamp=record.get('timestamp'), detection=item['index'],
                     version=record.get('version'), verdict=item.get('verdict'), ground_truth=item.get('ground_truth'),
+                    computation_time_ms=item.get('computation_time_ms'),
                     probability=item.get('probability'), threshold=item.get('threshold'),
                     severity_threshold=item.get('severity_threshold'), diff_threshold=item.get('diff_threshold'),
                     parameters=json.dumps(item, ensure_ascii=False, allow_nan=False)))
+                timing_rows.append(dict(inspection_id=record['inspection_id'], timestamp=record.get('timestamp'),
+                                        sample_id=sample, detection=item['index'], version=record.get('version'),
+                                        computation_time_ms=item.get('computation_time_ms')))
         if rows:
             write_csv(sample_folder / 'threshold values' / 'inspections.csv', rows)
+            write_csv(sample_folder / 'computation_times.csv', timing_rows)
         overall.append(dict(scope='excluding_sample', excluded_sample=sample,
                             **metrics_from_records([r for r in records if r.get('sample_id') != sample])))
     write_csv(folder / 'performance.csv', overall)
@@ -518,10 +524,11 @@ def inspect_image(image, action, mode='gvf', variant='sample', recall='default',
             scale = min(1.0, 600.0 / max(crop.shape[:2]))
             thumbnail = image_url(cv2.resize(crop, None, fx=scale, fy=scale) if scale < 1 else crop)
         if crop.size == 0 or min(crop.shape[:2]) < A.MIN_CROP_DIM:
-            methods = {m: {'verdict': 'REJECT', 'warning': 'Crop too small'} for m in MODES}
+            methods = {m: {'verdict': 'REJECT', 'warning': 'Crop too small', 'computation_time_ms': None} for m in MODES}
         else:
             candidate = A.normalize(crop)
             report = g2 = None
+            started = time.perf_counter()
             try:
                 report, _ = A.best_match_report(inspector, [golden], candidate)
                 g2 = report.gate2
@@ -529,7 +536,9 @@ def inspect_image(image, action, mode='gvf', variant='sample', recall='default',
                     'settings': A.collect_settings(), 'severity_threshold': float(inspector.gate2.severity_frac_reject_threshold), 'diff_threshold': float(inspector.gate2.diff_severity_frac_reject_threshold)}
             except Exception as exc:
                 methods['ssim'] = {'verdict': 'ERROR', 'error': str(exc)}
+            methods['ssim']['computation_time_ms'] = (time.perf_counter() - started) * 1000
             score = None
+            started = time.perf_counter()
             try:
                 if pn_error:
                     raise RuntimeError(pn_error)
@@ -538,6 +547,8 @@ def inspect_image(image, action, mode='gvf', variant='sample', recall='default',
                 methods['convnext'] = {'verdict': pnreport.verdict, 'probability': score, 'threshold': float(A.PAIRNET_THRESHOLD)}
             except Exception as exc:
                 methods['convnext'] = {'verdict': 'ERROR', 'error': str(exc)}
+            methods['convnext']['computation_time_ms'] = (time.perf_counter() - started) * 1000
+            started = time.perf_counter()
             try:
                 if model_error:
                     raise RuntimeError(model_error)
@@ -555,6 +566,7 @@ def inspect_image(image, action, mode='gvf', variant='sample', recall='default',
                     'gate2_forced': forced, 'used_maps': bool(out.used_maps), 'missing_features': list(out.missing_features), 'gate2': scalar_parameters(g2)}
             except Exception as exc:
                 methods['gvf'] = {'verdict': 'ERROR', 'error': str(exc)}
+            methods['gvf']['computation_time_ms'] = (time.perf_counter() - started) * 1000
             if report is not None:
                 job_path = A.DEBUG_DIR / f'debug_web_{inspection_id}_{i}.png'
                 jobs[i] = A.DebugJob(set_name=f'Web inspection — detection #{i}', golden_bgr=golden, candidate_bgr=candidate,

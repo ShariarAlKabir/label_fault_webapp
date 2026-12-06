@@ -1,0 +1,103 @@
+{
+  "inspection_id": "a8018af043b94f74a3a6c406ecba4ffa",
+  "timestamp": "2026-12-06T14:11:35",
+  "version": "1",
+  "sample_id": "6",
+  "mode": "convnext",
+  "variant": null,
+  "recall": null,
+  "saved_image": "/mnt/cs/BUET/label_fault_detection/label_fault_webapp/results/web/20261206_141135_a8018af0.jpg",
+  "results": [
+    {
+      "index": 1,
+      "confidence": 1.0,
+      "box": [
+        182.22222900390625,
+        2217.77783203125,
+        866.6665649414062,
+        3866.66650390625
+      ],
+      "crop": "results/crops/a8018af043b94f74a3a6c406ecba4ffa/1.jpg",
+      "verdict": "REJECT_GATE2",
+      "probability": 0.9999909703278298,
+      "threshold": 0.5,
+      "ground_truth": "faulty"
+    },
+    {
+      "index": 2,
+      "confidence": 1.0,
+      "box": [
+        1134.78515625,
+        2172.03076171875,
+        1838.7890625,
+        3836.86181640625
+      ],
+      "crop": "results/crops/a8018af043b94f74a3a6c406ecba4ffa/2.jpg",
+      "verdict": "REJECT_GATE2",
+      "probability": 0.9999968053043591,
+      "threshold": 0.5,
+      "ground_truth": "faulty"
+    },
+    {
+      "index": 3,
+      "confidence": 1.0,
+      "box": [
+        2020.7698974609375,
+        2139.143798828125,
+        2762.3583984375,
+        3810.184326171875
+      ],
+      "crop": "results/crops/a8018af043b94f74a3a6c406ecba4ffa/3.jpg",
+      "verdict": "REJECT_GATE2",
+      "probability": 0.9999945871531205,
+      "threshold": 0.5,
+      "ground_truth": "faulty"
+    },
+    {
+      "index": 4,
+      "confidence": 1.0,
+      "box": [
+        201.57192993164062,
+        292.39044189453125,
+        908.0158081054688,
+        1962.812744140625
+      ],
+      "crop": "results/crops/a8018af043b94f74a3a6c406ecba4ffa/4.jpg",
+      "verdict": "REJECT_GATE2",
+      "probability": 0.9992337605030582,
+      "threshold": 0.5,
+      "ground_truth": "faulty"
+    },
+    {
+      "index": 5,
+      "confidence": 1.0,
+      "box": [
+        2102.62353515625,
+        276.70849609375,
+        2832.0205078125,
+        1959.60107421875
+      ],
+      "crop": "results/crops/a8018af043b94f74a3a6c406ecba4ffa/5.jpg",
+      "verdict": "REJECT_GATE2",
+      "probability": 0.9999982926057391,
+      "threshold": 0.5,
+      "ground_truth": "faulty"
+    },
+    {
+      "index": 6,
+      "confidence": 1.0,
+      "box": [
+        1152.9642333984375,
+        275.4154052734375,
+        1845.0733642578125,
+        1944.1661376953125
+      ],
+      "crop": "results/crops/a8018af043b94f74a3a6c406ecba4ffa/6.jpg",
+      "verdict": "PASS",
+      "probability": 0.0157353226719724,
+      "threshold": 0.5,
+      "ground_truth": "golden"
+    }
+  ],
+  "raw_image": "/mnt/cs/BUET/label_fault_detection/label_fault_webapp/results/raw_frames/20261206_141135_a8018af0.jpg"
+}

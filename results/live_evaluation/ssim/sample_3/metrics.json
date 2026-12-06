@@ -1,0 +1,20 @@
+{
+  "mode": "ssim",
+  "positive_class": "faulty",
+  "counts": {
+    "true_positive": 21,
+    "false_positive": 22,
+    "true_negative": 7,
+    "false_negative": 0
+  },
+  "labeled": 50,
+  "pending": 0,
+  "errors": 0,
+  "precision": 0.4883720930232558,
+  "recall": 1.0,
+  "accuracy": 0.56,
+  "f1": 0.65625,
+  "specificity": 0.2413793103448276,
+  "false_reject_rate": 0.7586206896551724,
+  "false_accept_rate": 0.0
+}
