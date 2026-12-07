@@ -1,0 +1,61 @@
+{
+  "inspection_id": "d6cb4f7908164e45ab27424b1c697d81",
+  "timestamp": "2026-12-07T13:01:06",
+  "version": "1",
+  "sample_id": "10",
+  "mode": "convnext",
+  "variant": null,
+  "recall": null,
+  "saved_image": "/mnt/cs/BUET/label_fault_detection/label_fault_webapp/results/web/20261207_130106_d6cb4f79.jpg",
+  "results": [
+    {
+      "index": 1,
+      "confidence": 1.0,
+      "box": [
+        245.0867919921875,
+        1526.119140625,
+        1409.9307861328125,
+        3822.091796875
+      ],
+      "crop": "results/crops/d6cb4f7908164e45ab27424b1c697d81/1.jpg",
+      "verdict": "PASS",
+      "probability": 0.20487735789573824,
+      "threshold": 0.5,
+      "computation_time_ms": 887.7147859998331,
+      "ground_truth": "faulty"
+    },
+    {
+      "index": 2,
+      "confidence": 1.0,
+      "box": [
+        1672.764404296875,
+        1434.8944091796875,
+        2872.290283203125,
+        4006.23291015625
+      ],
+      "crop": "results/crops/d6cb4f7908164e45ab27424b1c697d81/2.jpg",
+      "verdict": "PASS",
+      "probability": 5.487362342856039e-05,
+      "threshold": 0.5,
+      "computation_time_ms": 928.1197370000882,
+      "ground_truth": "golden"
+    },
+    {
+      "index": 3,
+      "confidence": 1.0,
+      "box": [
+        257.2545471191406,
+        159.15478515625,
+        2778.12060546875,
+        1362.6949462890625
+      ],
+      "crop": "results/crops/d6cb4f7908164e45ab27424b1c697d81/3.jpg",
+      "verdict": "PASS",
+      "probability": 0.0004367473965583967,
+      "threshold": 0.5,
+      "computation_time_ms": 985.0037330002124,
+      "ground_truth": "golden"
+    }
+  ],
+  "raw_image": "/mnt/cs/BUET/label_fault_detection/label_fault_webapp/results/raw_frames/20261207_130106_d6cb4f79.jpg"
+}

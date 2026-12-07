@@ -1,0 +1,20 @@
+{
+  "mode": "gvf",
+  "positive_class": "faulty",
+  "counts": {
+    "true_positive": 479,
+    "false_positive": 1,
+    "true_negative": 97,
+    "false_negative": 3
+  },
+  "labeled": 580,
+  "pending": 0,
+  "errors": 0,
+  "precision": 0.9979166666666667,
+  "recall": 0.9937759336099585,
+  "accuracy": 0.993103448275862,
+  "f1": 0.9958419958419958,
+  "specificity": 0.9897959183673469,
+  "false_reject_rate": 0.01020408163265306,
+  "false_accept_rate": 0.006224066390041493
+}

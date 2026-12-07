@@ -1,0 +1,2 @@
+scope,sample_id,true_positive,false_positive,true_negative,false_negative,labeled,pending,errors,precision,recall,accuracy,f1,specificity,false_reject_rate,false_accept_rate
+sample,8_48,14,0,17,85,116,0,0,1.0,0.1414141414141414,0.2672413793103448,0.24778761061946902,1.0,0.0,0.8585858585858586

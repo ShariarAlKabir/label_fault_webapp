@@ -1,0 +1,76 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme{Madrid}
+\usepackage{booktabs}
+\definecolor{navy}{HTML}{142B49}
+\setbeamercolor{structure}{fg=navy}
+\setbeamercolor{frametitle}{bg=navy,fg=white}
+\setbeamercolor{title}{fg=white,bg=navy}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\title{Label Fault Detection}
+\subtitle{Overall performance and computation time}
+\author{SSIM \quad | \quad PairNet \quad | \quad GVF}
+\date{Live evaluation results \quad | \quad All samples}
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+\begin{frame}{Methods at a glance}
+\begin{itemize}
+\setlength\itemsep{1em}
+\item \textbf{SSIM:} Compares the label with a golden reference using structural similarity and rule-based checks.
+\item \textbf{PairNet:} Uses a neural network to compare the label and reference and estimate the probability of a fault.
+\item \textbf{GVF:} Combines image differences, rule-based features and the PairNet score to classify the label.
+\end{itemize}
+\end{frame}
+\begin{frame}{Overall performance}
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{lrrrr}
+\toprule
+Method & Precision & Recall & F1 score & Accuracy \\
+\midrule
+SSIM & 38.95\% & 78.85\% & 52.15\% & 49.41\% \\
+PairNet & 87.38\% & 89.90\% & 88.63\% & 91.93\% \\
+GVF & \textbf{91.24\%} & \textbf{95.19\%} & \textbf{93.18\%} & \textbf{95.13\%} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{.7cm}
+\centering\small 595 labeled detections \quad\textbar\quad Faulty label = positive
+\end{frame}
+\begin{frame}{Overall classification counts}
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{lrrrr}
+\toprule
+Method & TP & FP & TN & FN \\
+\midrule
+SSIM & 164 & 257 & 130 & 44 \\
+PairNet & 187 & 27 & 360 & 21 \\
+GVF & 198 & 19 & 368 & 10 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{.6cm}
+\centering\small Faulty label = positive \quad\textbar\quad 595 labeled detections
+\end{frame}
+\begin{frame}{Mean computation time per detection}
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{lr}
+\toprule
+Method & Mean time \\
+\midrule
+SSIM & 152.2 ms \\
+PairNet & 648.6 ms \\
+GVF, including prerequisites & \textbf{975.4 ms} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{.4cm}
+\centering\small GVF total = SSIM (152.2) + PairNet (648.6) + GVF stage (174.5) ms.
+\vspace{.35cm}
+
+\footnotesize Based on 417 matched timed detections; 184 timings per method are missing.\\
+Stage-time sum excludes shared work such as detection and normalization.
+\end{frame}
+\end{document}

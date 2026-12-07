@@ -1,0 +1,20 @@
+{
+  "mode": "convnext",
+  "positive_class": "faulty",
+  "counts": {
+    "true_positive": 10,
+    "false_positive": 0,
+    "true_negative": 25,
+    "false_negative": 81
+  },
+  "labeled": 116,
+  "pending": 0,
+  "errors": 0,
+  "precision": 1.0,
+  "recall": 0.10989010989010989,
+  "accuracy": 0.3017241379310345,
+  "f1": 0.19801980198019803,
+  "specificity": 1.0,
+  "false_reject_rate": 0.0,
+  "false_accept_rate": 0.8901098901098901
+}

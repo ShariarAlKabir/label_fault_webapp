@@ -1,0 +1,34 @@
+{
+  "inspection_id": "8cd0f0db84464f93956e64b51279756d",
+  "timestamp": "2026-12-07T13:05:45",
+  "version": "1",
+  "sample_id": "8_48",
+  "mode": "convnext",
+  "variant": null,
+  "recall": null,
+  "saved_image": "/mnt/cs/BUET/label_fault_detection/label_fault_webapp/results/batch_evaluation/20261207_130017/web/20261207_130545_8cd0f0db.jpg",
+  "results": [
+    {
+      "index": 1,
+      "confidence": 1.0,
+      "box": [
+        0.0,
+        0.0,
+        1182.0,
+        390.0
+      ],
+      "crop": "results/batch_evaluation/20261207_130017/crops/8cd0f0db84464f93956e64b51279756d/1.jpg",
+      "verdict": "PASS",
+      "probability": 0.3189694746295215,
+      "threshold": 0.5,
+      "computation_time_ms": 655.8747349999976,
+      "ground_truth": "faulty"
+    }
+  ],
+  "raw_image": "/mnt/cs/BUET/label_fault_detection/label_fault_webapp/results/batch_evaluation/20261207_130017/raw_frames/20261207_130545_8cd0f0db.jpg",
+  "origin": "batch",
+  "reference_image": "/mnt/cs/BUET/label_fault_detection/label_fault_webapp/results/new_dataset/sample_8_48/golden/7b5c2781b49e485c8db70c8c6c6d9d8a_1.jpg",
+  "source_image": "/mnt/cs/BUET/label_fault_detection/label_fault_webapp/results/new_dataset/sample_8_52/golden/86e39248e7a146c3989f436a57708250_3.jpg",
+  "source_sample": "sample_8_52",
+  "source_class": "golden"
+}
