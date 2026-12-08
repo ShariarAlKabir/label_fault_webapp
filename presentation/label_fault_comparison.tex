@@ -30,12 +30,12 @@ Method & Precision & Recall & F1 score & Accuracy \\
 \midrule
 SSIM & 38.95\% & 78.85\% & 52.15\% & 49.41\% \\
 PairNet & 87.38\% & 89.90\% & 88.63\% & 91.93\% \\
-GVF & \textbf{91.24\%} & \textbf{95.19\%} & \textbf{93.18\%} & \textbf{95.13\%} \\
+GVF & \textbf{98.97\%} & \textbf{92.79\%} & \textbf{95.78\%} & \textbf{97.14\%} \\
 \bottomrule
 \end{tabular}
 \end{center}
 \vspace{.7cm}
-\centering\small 595 labeled detections \quad\textbar\quad Faulty label = positive
+\centering\small 595 labeled detections \quad\textbar\quad Faulty = positive \\[3pt] GVF threshold: 0.5247 (recalculated from saved scores)
 \end{frame}
 \begin{frame}{Overall classification counts}
 \begin{center}
@@ -46,12 +46,29 @@ Method & TP & FP & TN & FN \\
 \midrule
 SSIM & 164 & 257 & 130 & 44 \\
 PairNet & 187 & 27 & 360 & 21 \\
-GVF & 198 & 19 & 368 & 10 \\
+GVF & 193 & 2 & 385 & 15 \\
 \bottomrule
 \end{tabular}
 \end{center}
 \vspace{.6cm}
 \centering\small Faulty label = positive \quad\textbar\quad 595 labeled detections
+\end{frame}
+\begin{frame}{Unseen sample: sample 12}
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{lrrr}
+\toprule
+Method & Golden passed & Golden rejected & Pass rate \\
+\midrule
+SSIM & 17 & 2 & 89.47\% \\
+PairNet & 0 & 19 & 0.00\% \\
+GVF & 17 & 2 & 89.47\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{.5cm}
+\centering\small 19 labeled golden images; no faulty images.\\[5pt]
+GVF threshold: 0.5247, recalculated from saved probabilities.
 \end{frame}
 \begin{frame}{Mean computation time per detection}
 \begin{center}
